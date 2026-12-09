@@ -1,0 +1,40 @@
+site_name: "CAI101 · 从代码到智能"
+site_url: https://passer1202.github.io/cai101/
+site_description: 八周计算机与 AI 项目实践
+docs_dir: docs
+strict: true
+theme:
+  name: mkdocs
+  locale: zh_CN
+  navigation_depth: 1
+nav:
+  - 首页: index.md
+  - 环境准备: setup.md
+  - 学习约定: handbook.md
+extra_css:
+  - assets/course.css
+markdown_extensions:
+  - tables
+  - fenced_code
+  - codehilite:
+      guess_lang: false
+  - toc
+hooks:
+  - scripts/site_hooks.py
+validation:
+  nav:
+    omitted_files: ignore
+  links:
+    not_found: warn
+    anchors: warn
+extra:
+  repository: https://github.com/Passer1202/cai101
+  weeks:
+    - [井字棋 AI, 游戏逻辑与 Minimax, 8, w01-tictactoe]
+    - [自动扫雷, 集合知识与直接推理, 9, w02-minesweeper]
+    - [吃豆人路径规划, DFS 与 BFS, 9, w03-search]
+    - [交通标志识别, PyTorch CNN 训练, 10, w04-w05-traffic]
+    - [视觉模型对比实验, 学习率与数据增强, 9, w04-w05-traffic]
+    - [Nim 强化学习, Q-learning 与自我对弈, 9, w06-nim]
+    - [Micrograd 自动求导, 标量计算图与反传, 10, w07-micrograd]
+    - [Makemore 字符模型, Bigram 统计与生成, 9, w08-makemore]
