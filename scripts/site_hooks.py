@@ -52,7 +52,7 @@ def on_page_markdown(markdown, page, config, **kwargs):
             links.append(f"[代码](downloads/{folder}.zip)")
             rows.append(f"| W{number} | {title} | {project} | {hours} | {' · '.join(links)} |")
         repo = config.extra.get("repository")
-        entry = f" · [课程仓库]({repo})" if repo else ""
+        entry = f"- [课程仓库]({repo})" if repo else ""
         return markdown.replace("<!-- repository -->", entry).replace("<!-- weeks -->", "\n".join(rows))
     parts = page.file.src_uri.split("/")
     if len(parts) != 3 or parts[0] != "weeks":

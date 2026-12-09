@@ -6,7 +6,7 @@ strict: true
 theme:
   name: mkdocs
   locale: zh_CN
-  navigation_depth: 1
+  navigation_depth: 2
 nav:
   - 首页: index.md
   - 环境准备: setup.md
@@ -14,6 +14,7 @@ nav:
 extra_css:
   - assets/course.css
 markdown_extensions:
+  - md_in_html
   - tables
   - fenced_code
   - codehilite:

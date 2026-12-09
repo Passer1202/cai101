@@ -1,12 +1,29 @@
-# CAI101 · 从代码到智能
+<section class="course-opening" id="cai101" markdown="1">
 
-**八周计算机与 AI 项目实践**
+<p class="course-number">CAI101</p>
 
-写出能下棋的程序，让模型识别交通标志，再把梯度和字符生成从头做一遍。每周完成一个可以演示的项目，练习独立实现、定位错误、设计对比实验和解释结果。
+# 从代码到智能
 
-适合高中毕业至大学一年级、已接触 Python 和 PyTorch Tutorial 的同学。需要会变量、条件、循环、函数和基本容器，并具备高中数学基础。每周投入 8–10 小时，含 45 分钟现场讨论。
+<p class="course-subtitle">八周计算机与 AI 项目实践</p>
 
-[开始学习](weeks/w01/lecture.md) · [环境准备](setup.md) · [学习约定](handbook.md)<!-- repository -->
+<div class="course-details" markdown="1">
+
+从写出井字棋 AI，到训练交通标志识别模型、生成英文名字。每周完成一个可演示的项目，练习独立编程、调试和对比实验。
+
+适合高中毕业至大学一年级、有 Python 基础且看过 PyTorch Tutorial 的同学。先修包括变量、条件、循环、函数、基本容器和高中数学。每周 8–10 小时，含 45 分钟讨论。
+
+</div>
+
+<div class="course-entry" markdown="1">
+
+- [开始学习](weeks/w01/lecture.md)
+- [环境准备](setup.md)
+- [学习约定](handbook.md)
+<!-- repository -->
+
+</div>
+
+</section>
 
 ## 八周课表
 
