@@ -2,6 +2,8 @@
 
 面向高中毕业至大学一年级同学的八周计算机与 AI 项目实践。依次完成井字棋、扫雷、吃豆人搜索、交通标志训练与对比、Nim、标量自动求导、人名 Bigram。每周 8–10 小时，含 45 分钟讨论。
 
+[课程网站](https://passer1202.github.io/cai101/)
+
 ## 开始学习
 
 从[课程首页源码](docs/index.md)进入 [W1 讲义](docs/weeks/w01/lecture.md)、[环境准备](docs/setup.md)与[学习约定](docs/handbook.md)。八周入口以构建后的首页为准，或直接浏览 `docs/weeks/w01` 至 `w08`。学生脚手架在 `labs/`，W4–5 共用一个实验目录和 Notebook。每个目录附公开自测。
