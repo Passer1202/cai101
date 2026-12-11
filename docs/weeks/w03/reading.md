@@ -1,9 +1,10 @@
 # W3 学习资料
 
-1. **必读与手推 · 估计 55 分钟**。先读[本周讲义](lecture.md)，遮住两张表各走一遍，核对第一步的出栈与出队顺序，以及 BFS 怎样处理 C 的第二条路径。用这段手推替代原先对 CS50 基础段落的重复阅读。
-2. **必读 · 估计 25 分钟**。[Berkeley CS188 Fall 2024 · Project 1: Search](https://inst.eecs.berkeley.edu/~cs188/archive/fa24/projects/proj1/) 读 Introduction、Welcome to Pacman、Q1、Q2。对照 state（状态）、action（动作）、successor（后继）、frontier（待取候选）和 expanded node（扩展节点）。本课命令与提交方式见[实验手册](lab.md)。Q5–Q8 可跳过。
-3. **接口确认与自查 · 估计 40 分钟**。翻开实验手册的必做检查点，验证第一个函数接收什么、第一项候选是什么、结果如何交回吃豆人。改动讲义小图的 S 后继顺序，再手推两种方法的前两步。
+- **必读与手推 · 约 80 分钟**。[本周讲义](lecture.md) 从建模、栈和队列读到真实迷宫。运行两段小程序，遮住两张轨迹表，完成三道课前题。一次只改变后继顺序，记录下一项为何改变。
+- **接口预习与练习 · 约 40 分钟**。[实验手册](lab.md) 的框架关系和两个必做任务。先说明状态、候选和路径各是什么，再用公开小图预判第一轮输出。上述 120 分钟已计入 9 小时预算。
 
-- **卡住时选读 · 估计 15 分钟**。[CS50 AI · Search 讲义](https://cs50.harvard.edu/ai/notes/0/) 的 Solving Search Problems、Depth-First Search 和 Breadth-First Search。用来复习栈、队列与待取候选。
-- **选做补充 · 估计 20 分钟**。[Berkeley CS188 · Project 1](https://inst.eecs.berkeley.edu/~cs188/archive/fa24/projects/proj1/) 的 Q3/Q4。比较均匀步长和可变代价。
-- **为 W4 选读 · 估计 15 分钟**。[3Blue1Brown · Gradient descent, how neural networks learn](https://www.3blue1brown.com/lessons/gradient-descent/) 的 Gradient Descent 部分，先观察一维曲线上向低处更新的方向。
+## 补充与拓展
+
+- [UC Berkeley CS188 教材 · Uninformed Search](https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html) 的 depth-first、breadth-first 和 uniform-cost。重点对照完备性、最优性与 frontier，留在需要补概念时阅读。
+- [CS188 Fall 2024 Project 1](https://inst.eecs.berkeley.edu/~cs188/archive/fa24/projects/proj1/) 是上游框架和图形演示来源。查 Q1、Q2 的评分说明，准备选做时读 Q3、Q4。本课提交命令和必做范围以本地手册为准。
+- [Python 数据结构文档](https://docs.python.org/3/tutorial/datastructures.html#using-lists-as-queues) 可回查 `deque` 和列表的取用约定。编程出错时优先重跑本周便签示例。

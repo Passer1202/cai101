@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="285" viewBox="0 0 440 285" role="img" aria-labelledby="title desc">
+  <title id="title">只记最后一个字符会遗漏什么</title>
+  <desc id="desc">示意语料 cat 和 car 中，前缀 ca 后常出现 t 或 r。示意语料 boat 中，前缀 oa 后出现 t。只给定末字母 a 的 Bigram 会混合这两种历史。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#396961"/></marker>
+  </defs>
+  <rect width="440" height="285" rx="12" fill="#fbfaf4"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#25382e" font-size="16">
+    <text x="20" y="34" font-size="19" font-weight="700">相同末字符可以来自不同前缀</text>
+    <rect x="20" y="55" width="120" height="49" rx="7" fill="#eff5ed" stroke="#88a398"/>
+    <rect x="20" y="121" width="120" height="49" rx="7" fill="#eff5ed" stroke="#88a398"/>
+    <rect x="209" y="55" width="206" height="49" rx="7" fill="#f7eadb" stroke="#88a398"/>
+    <rect x="209" y="121" width="206" height="49" rx="7" fill="#f7eadb" stroke="#88a398"/>
+    <text x="80" y="86" font-size="15" text-anchor="middle">前缀 ca</text>
+    <text x="80" y="151" font-size="15" text-anchor="middle">前缀 oa</text>
+    <text x="312" y="86" font-size="15" text-anchor="middle">示意后续可为 t、r</text>
+    <text x="312" y="151" font-size="15" text-anchor="middle">示意后续是 t</text>
+    <path d="M141 79 H209" fill="none" stroke="#396961" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M141 145 H209" fill="none" stroke="#396961" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="20" y="196" width="395" height="66" rx="7" fill="#eff5ed" stroke="#88a398"/>
+    <text x="35" y="222" font-size="17" >若只读 a，两个前缀使用同一行。</text>
+    <text x="35" y="244" font-size="16" >更长的上下文允许它们有不同分布。</text>
+  </g>
+</svg>

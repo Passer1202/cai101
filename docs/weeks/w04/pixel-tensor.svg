@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="282" viewBox="0 0 470 282" role="img" aria-labelledby="title desc">
+<title id="title">RGB 通道与图像批张量</title>
+<desc id="desc">同一像素的三个值分到红绿蓝三张高乘宽的网格。单图形状为三乘高乘宽。B 张图组成批，四轴依次为 B、C、H、W。</desc>
+<style>text{font:18px system-ui,"Microsoft YaHei",sans-serif;fill:#213344}.head{font-weight:bold}.frame{stroke:#a7bac2;fill:#fffdf7}.grid{stroke:#8195a4;fill:none}</style>
+<rect width="470" height="282" rx="9" fill="#f5f7f5"/>
+<text class="head" x="21" y="33">一张 RGB 图 · 三份相同坐标网格</text>
+<g transform="translate(26 50)"><rect class="frame" width="116" height="104" rx="6"/><path class="grid" d="M18 48h80v36h-80zM44 48v36m27-36v36m-53-18h80"/><rect x="18" y="48" width="26" height="18" fill="#dc806f"/><text x="18" y="30">R = 255</text></g>
+<g transform="translate(176 50)"><rect class="frame" width="116" height="104" rx="6"/><path class="grid" d="M18 48h80v36h-80zM44 48v36m27-36v36m-53-18h80"/><rect x="18" y="48" width="26" height="18" fill="#b5d6b7"/><text x="18" y="30">G = 0</text></g>
+<g transform="translate(326 50)"><rect class="frame" width="116" height="104" rx="6"/><path class="grid" d="M18 48h80v36h-80zM44 48v36m27-36v36m-53-18h80"/><rect x="18" y="48" width="26" height="18" fill="#afcae0"/><text x="18" y="30">B = 0</text></g>
+<text x="25" y="189">单张 [C, H, W] = [3, 高, 宽]</text>
+<text x="25" y="222">批量 [B, C, H, W] = [图数, 3, 高, 宽]</text>
+<text x="25" y="253">选一张时，余下的三个轴仍保持原顺序。</text>
+</svg>

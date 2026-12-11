@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 255" width="440" height="255" role="img" aria-labelledby="title desc">
+  <title id="title">同样放入 A、B、C，栈和队列从不同端取出</title>
+  <desc id="desc">两个容器都把 A、B、C 从右端加入。栈从右端取出 C，队列从左端取出 A。剩下的分别是 A、B 与 B、C。</desc>
+  <style>text{font:17px system-ui,"Microsoft YaHei",sans-serif;fill:#243342}.head{font-weight:700;fill:#17344d}.cell{fill:#eaf0f2;stroke:#92a7b4}.picked{fill:#f7e7d9;stroke:#9b492f;stroke-width:2}.letter{text-anchor:middle;font-weight:700}</style>
+  <rect width="440" height="255" rx="8" fill="#fffdf7"/>
+  <text class="head" x="20" y="29">依次从右边放入 A、B、C</text>
+  <text class="head" x="20" y="69">栈</text>
+  <rect class="cell" x="72" y="48" width="56" height="40"/><rect class="cell" x="128" y="48" width="56" height="40"/><rect class="picked" x="184" y="48" width="56" height="40"/>
+  <text class="letter" x="100" y="74">A</text><text class="letter" x="156" y="74">B</text><text class="letter" x="212" y="74">C</text>
+  <text x="258" y="73">→ 从右端取 C</text>
+  <text x="72" y="112">后进先出 · 剩 A、B</text>
+  <path d="M20 129h400" stroke="#cdd3d6"/>
+  <text class="head" x="20" y="174">队列</text>
+  <rect class="picked" x="72" y="152" width="56" height="40"/><rect class="cell" x="128" y="152" width="56" height="40"/><rect class="cell" x="184" y="152" width="56" height="40"/>
+  <text class="letter" x="100" y="179">A</text><text class="letter" x="156" y="179">B</text><text class="letter" x="212" y="179">C</text>
+  <text x="258" y="178">从左端取 A</text>
+  <text x="72" y="217">先进先出 · 剩 B、C</text>
+</svg>

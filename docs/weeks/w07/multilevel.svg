@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="330" viewBox="0 0 480 330" role="img" aria-labelledby="title desc">
+  <title id="title">两条路怎样共同影响输出</title>
+  <desc id="desc">前向节点 x=2，b=−1，u=x×x=4，v=u+2=6，w=b+x=1，z=v×w=6。输出反传后，经过平方的一路使 x 得到 4，经过 w 的一路使 x 得到 6。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#396961"/></marker>
+  </defs>
+  <rect width="480" height="330" rx="12" fill="#fbfaf4"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#25382e" font-size="16">
+    <text x="20" y="31" font-size="19" font-weight="700">多级图 · 两条路线汇到 x</text>
+    <rect x="22" y="132" width="94" height="44" rx="7" fill="#eff5ed" stroke="#88a398"/>
+    <rect x="22" y="236" width="94" height="44" rx="7" fill="#eff5ed" stroke="#88a398"/>
+    <rect x="150" y="47" width="130" height="44" rx="7" fill="#eff5ed" stroke="#88a398"/>
+    <rect x="304" y="47" width="128" height="44" rx="7" fill="#eff5ed" stroke="#88a398"/>
+    <rect x="150" y="206" width="130" height="44" rx="7" fill="#eff5ed" stroke="#88a398"/>
+    <rect x="332" y="146" width="102" height="44" rx="7" fill="#eff5ed" stroke="#88a398"/>
+    <text x="69" y="159" font-size="15" text-anchor="middle">x = 2</text>
+    <text x="69" y="263" font-size="15" text-anchor="middle">b = −1</text>
+    <text x="215" y="74" font-size="15" text-anchor="middle">u = x×x = 4</text>
+    <text x="368" y="74" font-size="15" text-anchor="middle">v = u+2 = 6</text>
+    <text x="215" y="233" font-size="15" text-anchor="middle">w = b+x = 1</text>
+    <text x="383" y="173" font-size="15" text-anchor="middle">z = v×w</text>
+    <path d="M116 146 L149 65" fill="none" stroke="#396961" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M116 157 L150 80" fill="none" stroke="#396961" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M116 163 L149 218" fill="none" stroke="#396961" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M116 253 L149 236" fill="none" stroke="#396961" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M280 69 H303" fill="none" stroke="#396961" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M367 91 V145" fill="none" stroke="#396961" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M280 226 Q323 222 357 191" fill="none" stroke="#396961" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="140" y="117" font-size="15" >平方路线</text>
+    <text x="135" y="185" font-size="15" >直达加法</text>
+    <text x="333" y="216" font-size="14" >z = 6</text>
+    <text x="22" y="299" font-size="16" >反向传回 x：经过 u 得 4，经过 w 得 6</text>
+    <text x="22" y="319" font-size="14" >这里画的是前向边，求导要从 z 逆向读。</text>
+  </g>
+</svg>

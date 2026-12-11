@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="300" viewBox="0 0 460 300" role="img" aria-labelledby="title desc">
+<title id="title">训练验证测试的数据角色</title><desc id="desc">训练样本用于梯度更新权重，验证样本用于选择超参数，测试样本在选择完成后评估一次。</desc>
+<style>text{font:18px system-ui,"Microsoft YaHei",sans-serif;fill:#214151}.head{font-weight:bold}.row{fill:#fffdf8;stroke:#a3b8be}.arrow{stroke:#437084;stroke-width:2;fill:none}</style>
+<rect width="460" height="300" rx="10" fill="#f2f6f5"/>
+<text class="head" x="20" y="31">一份数据，只承担一种角色</text>
+<rect class="row" x="20" y="48" width="420" height="52" rx="7"/>
+<rect class="row" x="20" y="127" width="420" height="52" rx="7"/>
+<rect class="row" x="20" y="206" width="420" height="52" rx="7"/>
+<path class="arrow" d="M220 102v21m-5-6 5 6 5-6m-5 64v21m-5-6 5 6 5-6"/>
+<text class="head" x="37" y="80">训练样本</text><text x="155" y="80">计算梯度，更新网络权重</text>
+<text class="head" x="37" y="160">验证样本</text><text x="155" y="160">比较候选设置，锁定方案</text>
+<text class="head" x="37" y="239">官方测试</text><text x="155" y="239">锁定方案之后评估一次</text>
+<text x="22" y="284">采集序列应在切分时保持完整。</text>
+</svg>

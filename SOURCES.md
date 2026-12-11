@@ -18,3 +18,5 @@
 2026-12-11 复核 W7 导读的 [YouTube 原视频章节](https://www.youtube.com/watch?v=VMj-3S1tku0)，并用 [带时间码的逐段笔记](https://longvideonotes.com/karpathy-zero-to-hero-01-micrograd/) 核对数字混算及指数运算的交界。
 
 2026-12-11 核对 [W8 原视频章节](https://www.youtube.com/watch?v=PaCmpygFfXo) 的矩阵、采样和平滑区间。本轮九张图均为课程微型例子的本地 SVG，自行绘制，详见[教学补强记录](TEACHING_REPAIR.md)。
+
+教学重构另参考 [CS188 的 Search 正课章节](https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html)、[Reinforcement Learning 正课章节](https://inst.eecs.berkeley.edu/~cs188/textbook/rl/rl.html) 与 [Python 数据结构教程](https://docs.python.org/3/tutorial/datastructures.html)。真实素材的来源和运行设定列在对应 Lab，变更汇总见[教学材料重构记录](TEACHING_REDESIGN.md)。

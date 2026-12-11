@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 259" width="440" height="259" role="img" aria-labelledby="title desc">
+  <title id="title">立即得分和两步总回报可能给出不同选择</title>
+  <desc id="desc">教学用送货岔路。短路一步得到 1 并结束。充电路先得到 0，再下一步得到 3 并结束。两条路的未折扣回报分别是 1 和 3。</desc>
+  <style>text{font:17px system-ui,"Microsoft YaHei",sans-serif;fill:#243342}.head{font-weight:700;fill:#17344d}.card{fill:#eaf0f2;stroke:#a1b2bd}.better{fill:#f7e7d9;stroke:#9b492f}</style>
+  <rect width="440" height="259" rx="8" fill="#fffdf7"/>
+  <text class="head" x="20" y="33">送货岔路 · 示意回报</text>
+  <rect class="card" x="20" y="52" width="400" height="72" rx="5"/>
+  <text class="head" x="34" y="79">短路</text><text x="109" y="79">立即得 +1 → 结束</text>
+  <text x="109" y="106">总回报 1</text>
+  <rect class="better" x="20" y="136" width="400" height="72" rx="5"/>
+  <text class="head" x="34" y="163">充电路</text><text x="109" y="163">先得 0 → 后得 +3 → 结束</text>
+  <text x="109" y="191">总回报 0 + 3 = 3</text>
+  <text x="20" y="238">选行动时，目标是随后一串奖励的总和。</text>
+</svg>

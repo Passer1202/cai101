@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="275" viewBox="0 0 440 275" role="img" aria-labelledby="title desc">
+  <title id="title">同一候选在两个兼容世界中的不同状态</title>
+  <desc id="desc">恰一颗雷有两种情况，未观测时不能断言b安全；加入b安全的事实后只剩c为雷的情况。</desc>
+  <style>
+    text {font:17px system-ui,"Microsoft YaHei",sans-serif;fill:#243342}
+    .head {font-weight:700;fill:#17344d}
+    .note {fill:#85432e}
+    .line {stroke:#527083;stroke-width:1.7;fill:none}
+    .box {fill:#fffdf7;stroke:#9aadb8}
+  </style>
+  <rect width="440" height="275" rx="9" fill="#eff4f5"/>
+  <text class="head" x="22" y="34">线索：{b, c} 中恰有一颗雷</text>
+  <rect class="box" x="21" y="53" width="398" height="89" rx="6"/>
+  <text x="38" y="82">情形 A　b 是雷　c 安全</text>
+  <text x="38" y="115">情形 B　b 安全　c 是雷</text>
+  <path class="line" d="M220 143v23m-5-5 5 5 5-5"/>
+  <rect x="21" y="171" width="398" height="79" rx="6" fill="#d7e9e2" stroke="#7d9b98"/>
+  <text class="head" x="38" y="200">另一个数字证实 b 安全</text>
+  <text x="38" y="226">排除 A → 只剩 B → c 必是雷</text>
+</svg>

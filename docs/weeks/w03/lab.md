@@ -1,44 +1,73 @@
 # W3 实验手册 · 吃豆人搜索
 
-在同一迷宫展示 DFS 和 BFS 的路径及扩展数。总预算估计 **9 小时**，含 45 分钟讨论。
+给吃豆人一张地图，让它事先算出走法，再把动作交给游戏重放。你会做两个搜索器，用同一地图比较路线长度与扩展数。开始前应能用栈、队列手推讲义的三张便签与六节点图。学时预计 **9 小时**，含读讲义与手推 120 分钟、环境与实践 315 分钟（其中留约 75 分钟调试）、整理 60 分钟、讨论 45 分钟。先跟踪小图，避免在迷宫动画里盲调。
 
-- **学习 2 小时**。估计 55 分钟手推两张轨迹表，25 分钟读 Berkeley 项目必读段落，40 分钟改后继顺序并核对框架接口。本地手推替代原先例行重读 CS50 搜索讲义。
-- **准备、编程与调试 5 小时 15 分钟**。估计 30 分钟准备框架和检查第一步，90 分钟实现 DFS，75 分钟实现 BFS，30 分钟运行同图对照，预留 90 分钟调试。先用小图定位，减少直接在完整迷宫里反复试跑。
-- **整理 1 小时，讨论 45 分钟**。整理两种算法的路径和扩展数，准备解释第一个与手推不同的中间状态。
+## 先看完成后的运行
 
-## 启动和文件地图
+![原版 Pacman 图形窗口中，mediumMaze 起点在右上，目标豆子在左下。](pacman-medium-start.png){.teaching-figure}
 
-进入 `labs/w03-search` 或[解压下载包](../../downloads/w03-search.zip)。四条命令统一从实验目录启动：
+图 1　隔离教师运行截图。官方 CS188 Fall 2024 `mediumMaze` 的原始界面。[项目来源](https://inst.eecs.berkeley.edu/~cs188/archive/fa24/projects/proj1/)
 
-```text
-python run_search.py test
-python run_search.py q1
-python run_search.py q2
-python run_search.py compare --layout mediumMaze
-```
+![同一真实迷宫中，BFS 已扩展的格子带有官方画布的红褐色覆盖。](pacman-medium-expanded.png){.teaching-figure}
 
-首次运行任何子命令都会准备 CS188 Fall 2024 Search 分发包。网络受限时从[官方项目页](https://inst.eecs.berkeley.edu/~cs188/archive/fa24/projects/proj1/)下载 `search.zip`，放在实验目录后重试。公开自测和正式评分由 `run_search.py` 在同一框架内启动。学生函数都通过官方 `search` 模块接入，允许在待实现文件中直接写 `import util` 并使用官方 `util.Stack`、`util.Queue` 或 `util.PriorityQueue`，也可用 Python 标准库容器。
+图 2　用官方绘图器对教师 BFS 的扩展记录着色，豆子仍在原位，因为这是规划完成、移动开始前的画面。着色范围包含搜索过的岔路，最后返回的路线只走其中一部分。普通图形运行可能另把目标画入访问显示，比较时用文本输出的扩展计数。
 
-必做编辑 `search_tasks.py`，选做编辑 `search_optional.py`。用 `test_lab.py` 查看小图，用本地 `upstream/util.py` 查容器接口。入口负责接入本目录的实现，`upstream/` 由工具生成且不提交。图形界面可用 `python run_search.py bfs --layout mediumMaze` 打开，需要 Python 自带的 Tk。公开自测、评分和 compare 可在文本模式运行。
+## 准备与框架关系
 
-第一次先运行 `python run_search.py test`。如果输出带有 `NotImplementedError` 和 `W03-T1`、`W03-T2`，说明框架已经导入并调用了待实现函数。若出现分发包下载错误，按上文准备 `search.zip`。若报模块导入错误，核对工作目录和命令，确保使用 `run_search.py test` 启动。
+进入 `labs/w03-search` 或解压[实验包](../../downloads/w03-search.zip)。先运行 `python run_search.py test`。第一次会准备 CS188 Fall 2024 官方分发包。没有网络时从[官方项目页](https://inst.eecs.berkeley.edu/~cs188/archive/fa24/projects/proj1/)保存 `search.zip` 到实验目录再试。若能看到 `W03-T1`、`W03-T2` 的 TODO，环境已经找到你的函数。下载失败、找不到 `util`、Tk 无法启动是另一类问题，应先核对命令和当前目录。公开自测与正式评分都从本课入口启动。
 
-## 必做检查点
+| 文件 | 作用 |
+|---|---|
+| `run_search.py` | 准备官方缓存，让公开测试和评分器在同一目录与导入环境运行。 |
+| `search_tasks.py` | 你负责的两种必做搜索。 |
+| `test_lab.py` | 可逐步跟踪的公开小图，含环、起点即目标和无解用例。 |
+| `search_optional.py` | Q3/Q4 的选做实现提交在此。 |
+| `upstream/` | 官方迷宫、绘图器、`SearchAgent`、`util` 和评分器。缓存由入口生成。 |
 
-1. **W03-T1 的第一小步**。在 `search_tasks.py` 的 `depthFirstSearch(problem)` 中读出 `problem.getStartState()`，把起点和空动作列表作为一个候选。公开小图的第一次调用应得到 `('S', [])`。临时打印第一次扩展的后继，应按顺序见到 `[('A', 'E', 1), ('B', 'N', 1)]`。公开小图和讲义图用的是不同的边与动作名。逐个压栈后，B 应先弹出。此时测试仍可在剩余 TODO 停住。
-2. **W03-T1 完成 DFS**。从栈中取候选并跳过已访问状态。用原先积累的路径与新动作构造新的候选。函数的输入是实现 `getStartState()`、`isGoalState(state)` 和 `getSuccessors(state)` 的问题，输出是到目标的动作列表。起点为目标或无路可走时返回 `[]`。再跑 `python run_search.py test`，先看 `test_t1_depth` 是否通过。若无路的用例循环，查访问标记和跳过条件。通过后运行 `python run_search.py q1`。
-3. **W03-T2 完成 BFS**。在 `breadthFirstSearch(problem)` 中沿用相同的输入和输出，改用队列。公开小图从 S 给队列先加 A、再加 B，A 应先出队。把状态入队和标记放在同一处，可避免多个前驱重复加入同一状态。用 `python run_search.py test` 查 `test_t2_breadth`，等代价的公开图应返回 `['N', 'E']`。若动作不够短，先检查队列取出顺序、状态何时标记，以及路径列表有无串到别的候选。通过后运行 `python run_search.py q2`。
-4. **W03-T3 比较同一迷宫**。运行 `python run_search.py compare --layout mediumMaze`。每种方法都有一行 `Path found with total cost of ...` 和一行 `Search nodes expanded: ...`。此图每步代价为 1，将 cost 作为路径长度，再各自记下扩展数。用这两个数字解释两种取出顺序的影响。
+游戏主程序启动 `SearchAgent`。它用地图构造 `PositionSearchProblem`，通过官方 `search` 模块调用你的函数。函数用问题对象查询邻居，返回动作列表。代理按列表逐步走，绘图器只显示状态。公开测试和评分器直接交给你的函数同一种接口，可以在没有窗口的环境排查搜索。不要把墙、豆子或界面对象插进你的搜索函数，地图细节由 `problem` 隐藏。
 
-必做验收包括公开自测通过、Q1 与 Q2 各满分以及完成路径对比。调试时，优先记录分歧的那一步的弹出状态、已有路径、frontier 与 `visited`，验证后删除临时打印。
+## 任务一 · DFS 沿一条路深入
 
-## 选做 Q3 与 Q4
+**背景**。用栈可以立即追踪刚发现的路线。你要同时保留从别处开始的候选，以便当前路线走不通时继续。
 
-- **Q3 一致代价搜索（UCS）**。在 `search_optional.py` 实现 `uniformCostSearch(problem)`，按累计路径代价找解。运行 `python run_search.py q3`。
-- **Q4 A\* 搜索**。在同一文件实现 `aStarSearch(problem, heuristic)`，按累计代价加剩余估计找解。估计的参数顺序为 `heuristic(state, problem)`。官方用例包含需要重新扩展状态的情形：已经扩展过的状态若有新的更低代价路径，要重新加入候选。运行 `python run_search.py q4`；图形演示可运行 `python run_search.py astar --layout mediumMaze`，使用框架的曼哈顿距离估计。
+**接口与示例**。`depthFirstSearch(problem)` 接收实现 `getStartState()`、`isGoalState(state)`、`getSuccessors(state)` 的对象，返回动作列表。在公开小图里，第一个候选是 `('S', [])`，S 给出的后继依次为 `[('A', 'E', 1), ('B', 'N', 1)]`。按该顺序入栈，下一项应是 `('B', ['N'])`。起点就是终点或确实无路都返回 `[]`。
 
-根据评分器输出的 `Question qN` 分数判断结果。已有旧版选做代码的同学，把写在 `upstream/search.py` 里的函数体迁到 `search_optional.py`，再运行对应题号。新版入口会在复用已有框架时绑定这个文件里的实现。
+**实现与观察**。先让第一项带着空路径入栈，打印第一次取出的候选和后继。再处理某个状态已经访问的情形，并验证 S 有回边时程序仍然前进。构造后继时让每条路线有自己的动作列表。目标出栈后把它附带的路径交回代理。可用官方 `util.Stack` 或列表；尽量保持上游给出的后继顺序，方便与 Q1 的轨迹对照。
 
-## 提交和讨论
+**自测与排错**。先运行 `python run_search.py test`，优先看 `test_t1_depth`，此时 BFS 可以仍是 TODO。再运行 `python run_search.py q1`，预期 `3/3`。一直运行而不结束先查看第一次重复的出栈状态；路径非法时，打印它由哪个旧路径和动作拼成。第一次不一致就停下记录，别跟完整局一起调。
 
-在个人私有仓库提交 `search_tasks.py`、同地图的动作长度与扩展数、运行命令和周反思。完成选做的同学另提交 `search_optional.py`，在报告标明完成题号并附评分输出。讨论如何证明 BFS 的层序；现场在小图交换一对后继，预测路径长度是否改变。
+**思考**。如果在 S 把 A 和 B 的压栈顺序交换，可能改变什么？为什么目标坐标正确还要核对整个动作列表？
+
+## 任务二 · BFS 按步数排队
+
+**背景**。当每一步的代价都相同，先处理离起点一层的候选，才能找到步数最少的路线。
+
+**接口与示例**。`breadthFirstSearch(problem)` 的输入、返回和边界约定与 DFS 相同。公开小图从 S 先加 A 再加 B，下一项应是 `('A', ['E'])`，最终最短路线为 `['N', 'E']`。
+
+**实现与观察**。从起点候选开始，把发现一个新状态与加入队列放在同一处。在讲义图中，B 加入 C 后，A 再看到 C 时队列应该保持原样。给自己留一列日志标记深度，看看是否从 1 步、2 步逐层推进。可以使用 `util.Queue` 或 `collections.deque`。
+
+**自测与排错**。运行 `python run_search.py test`，查 `test_t2_breadth`，再运行 `python run_search.py q2`，预期 `3/3`。若路线合法却偏长，先核实实际调用的是队首取出，再核对访问标记和路径复制。若扩展数偏高，在第一次发现同一状态的两条边上做断点。
+
+**思考**。把某条边的代价从 1 改为 5 后，最少步数仍是最小代价吗？举出讲义里的反例。
+
+## 任务三 · 用三张地图认识指标
+
+运行 `python run_search.py compare --layout mediumMaze`。相同命令可把地图换成 `tinyMaze` 或 `bigMaze`。至少记录 `mediumMaze` 两行输出，并挑第二张图确认你的观察是否仍成立。每次记录 DFS/BFS 的 `Path found with total cost of ...` 和 `Search nodes expanded: ...`。这些图每步代价为 1，cost 就是步数。图形模式可运行 `python run_search.py bfs --layout mediumMaze`，需要 Python 自带 Tk。
+
+| 教师隔离实测 | DFS 步数 / 扩展 | BFS 步数 / 扩展 |
+|---|---:|---:|
+| `tinyMaze` | 10 / 15 | 8 / 15 |
+| `mediumMaze` | 130 / 146 | 68 / 269 |
+| `bigMaze` | 210 / 390 | 210 / 620 |
+
+教师逐个重放动作并确认真实框架判为到达终点。你可以发现：`mediumMaze` 上路线改短却扩展更多，`bigMaze` 上步数相等也不表示算法查过同样多的格子。DFS 的具体路线受后继顺序与去重惯例影响。提交时解释实际结果，教师表是示范。
+
+## 选做 · 路径分值与目标方向
+
+- **Q3 UCS**。在 `search_optional.py` 实现 `uniformCostSearch(problem)`，将优先级改为累计路径代价，运行 `python run_search.py q3`。
+- **Q4 A\***。在同一文件实现 `aStarSearch(problem, heuristic)`，用 `heuristic(state, problem)` 估计剩余代价，运行 `python run_search.py q4`。官方用例包含需要用更低成本重新加入已扩展状态的情况。图形演示可运行 `python run_search.py astar --layout mediumMaze`。
+- 旧版选做若写在缓存文件里，把实现移到 `search_optional.py` 后重新评分。只提交受 Git 管理文件。
+
+## 提交与讨论
+
+私有仓库提交 `search_tasks.py`、对照表、运行命令和周反思。必做为公开自测通过、Q1/Q2 各满分与路径比较。选做另提交 `search_optional.py` 和对应评分。讨论时先说出自己的一个失败用例，再现场改变小图的邻居顺序，预测容器里下一项与最终动作路径的变化。

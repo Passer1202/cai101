@@ -2,11 +2,13 @@
 
 ## 阅读顺序
 
-先读[本课 W7 讲义](lecture.md)并手推图 1（估计 35 分钟），确认两条乘法输入边都通向同一个 x。再按下表观看，在反传段暂停预测下一条边会收到多少梯度。观看后在[实验手册](lab.md)查 TODO 和运行顺序，从 Notebook 的写前观察起步。
+**必读与练习 · 估计 110 分钟。** 从[讲义](lecture.md)的有限变化开始，运行两个差分短例，接着手推多级图和共享节点变式。第一次阅读先关心「每个数来自哪里」。读完做概念、手算和编程题各一题，再按[实验手册](lab.md)的步骤启动 Notebook。
 
-## 必看视频
+另预留约 55 分钟复盘、小练习和选择性观看。若已经理解某阶段，可直接开始对应检查。
 
-Andrej Karpathy 的 [Zero to Hero 第一讲 · Building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0)。以下片段共约 60 分钟，留出约 5 分钟暂停手算。链接会跳到起点，到右侧时刻即可暂停。
+## 分主题回看原课
+
+Andrej Karpathy 的 [Zero to Hero 第一讲 · Building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0)提供并行解释。下表沿用已核对的时间段，全部约 60 分钟。遇到差分、回调、遍历或数字混算的问题时选对应段落。链接跳到起点，到右侧时刻即可暂停。
 
 | 开始 | 看到 | 观看提示 |
 | --- | --- | --- |
@@ -20,5 +22,5 @@ Andrej Karpathy 的 [Zero to Hero 第一讲 · Building micrograd](https://www.y
 
 ## 进一步阅读
 
-- **回顾**。用本地三节点例子解释梯度为什么要累加。第一次练习只推这一个图，视频中的神经元推导和后续训练均无需另抄。
+- **回顾**。比较讲义的标量图与视频的神经元图，找一条能追踪值和梯度的路径。
 - **完成后选读 · 15 分钟**。[Micrograd 官方仓库](https://github.com/karpathy/micrograd) 阅读 README 中的示例，比较标量运算与小网络的联系。

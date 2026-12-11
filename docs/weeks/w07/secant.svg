@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="295" viewBox="0 0 424 295" role="img" aria-labelledby="title desc">
+  <title id="title">用割线估计局部速度</title>
+  <desc id="desc">曲线 y=x²，横坐标从 2 到 3，函数值从 4 到 9，割线斜率 5。移动右点接近 x=2 时，割线斜率趋于 4。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#396961"/></marker>
+  </defs>
+  <rect width="424" height="295" rx="12" fill="#fbfaf4"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#25382e" font-size="16">
+    <text x="20" y="29" font-size="19" font-weight="700">从割线看变化率</text>
+    <path d="M48 250 H398" fill="none" stroke="#396961" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M48 250 V49" fill="none" stroke="#396961" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M48 250 Q134 250 220 65" fill="none" stroke="#396961" stroke-width="2" />
+    <path d="M140 197 H186 V131" fill="none" stroke="#396961" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M134 206 L191 124" fill="none" stroke="#396961" stroke-width="2" style="stroke:#a35b36"/>
+<circle cx="140" cy="197" r="5" fill="#a35b36"/><circle cx="186" cy="131" r="5" fill="#a35b36"/>
+    <text x="135" y="272" font-size="16" >2</text>
+    <text x="181" y="272" font-size="16" >3</text>
+    <text x="141" y="222" font-size="14" >横向改变 1</text>
+    <text x="195" y="170" font-size="14" >纵向改变 5</text>
+    <text x="75" y="196" font-size="16" >(2, 4)</text>
+    <text x="194" y="112" font-size="16" >(3, 9)</text>
+    <text x="231" y="64" font-size="17" >y = x²</text>
+  </g>
+</svg>

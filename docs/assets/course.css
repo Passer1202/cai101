@@ -64,6 +64,13 @@ body > .container { max-width: 1100px; }
   border-color: var(--mark);
 }
 
+@media (min-width: 768px) {
+  .bs-sidebar > .navbar-collapse {
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+  }
+}
+
 [role="main"] {
   max-width: 850px;
   min-width: 0;

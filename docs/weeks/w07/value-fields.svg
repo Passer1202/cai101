@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="292" viewBox="0 0 460 292" role="img" aria-labelledby="title desc">
+  <title id="title">Value 对象记录什么</title>
+  <desc id="desc">一个输出 Value 保存数值、输出梯度、输入对象元组、运算标识和稍后执行的回调。一次乘法的两个输入槽均可引用同一个对象 x。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#396961"/></marker>
+  </defs>
+  <rect width="460" height="292" rx="12" fill="#fbfaf4"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#25382e" font-size="16">
+    <text x="22" y="30" font-size="19" font-weight="700">一个 Value 就是一个图节点</text>
+    <rect x="22" y="47" width="224" height="190" rx="7" fill="#eff5ed" stroke="#88a398"/>
+    <rect x="271" y="98" width="161" height="60" rx="7" fill="#f7eadb" stroke="#88a398"/>
+    <text x="36" y="74" font-size="17" font-weight="700">u · 运算结果</text>
+    <text x="36" y="101" font-size="16" >data = 9</text>
+    <text x="36" y="127" font-size="16" >grad = 传回的斜率</text>
+    <text x="36" y="153" font-size="16" >parents = (x, x)</text>
+    <text x="36" y="179" font-size="16" >op = '*'</text>
+    <text x="36" y="205" font-size="16" >_backward = 函数对象</text>
+    <text x="351" y="125" font-size="15" text-anchor="middle">x · 同一个对象</text>
+    <text x="351" y="146" font-size="15" text-anchor="middle">data = 3</text>
+    <path d="M211 150 Q248 143 271 122" fill="none" stroke="#396961" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M211 158 Q244 161 271 140" fill="none" stroke="#396961" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="22" y="264" font-size="16" >两个输入位置，允许引用同一对象。</text>
+  </g>
+</svg>

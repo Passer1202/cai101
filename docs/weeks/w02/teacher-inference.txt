@@ -1,0 +1,5 @@
+initial | knowledge=[([(1, 0), (1, 1)], 0), ([(1, 1), (1, 2)], 1)] | safes=[] | mines=[]
+safe (1, 0) | knowledge=[([(1, 1)], 0), ([(1, 1), (1, 2)], 1)] | safes=[(1, 0)] | mines=[]
+safe (1, 1) | knowledge=[([], 0), ([(1, 2)], 1)] | safes=[(1, 0), (1, 1)] | mines=[]
+mine (1, 2) | knowledge=[([], 0)] | safes=[(1, 0), (1, 1)] | mines=[(1, 2)]
+stop | knowledge=[] | safes=[(1, 0), (1, 1)] | mines=[(1, 2)]

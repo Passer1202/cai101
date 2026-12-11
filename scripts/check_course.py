@@ -61,17 +61,26 @@ def inspect_site(config):
             }, (path, pages[path.resolve()].labels)
             if name == "lecture":
                 assert pages[path.resolve()].figures, f"Missing teaching figure: {path}"
-                for source, alt in pages[path.resolve()].figures:
-                    assert source and alt and not urlsplit(source).scheme, (path, source, alt)
-                    image = ElementTree.parse(path.parent / unquote(source)).getroot()
-                    assert image.tag == "{http://www.w3.org/2000/svg}svg" and image.get("viewBox")
-                    for label_tag in ("title", "desc"):
-                        assert image.findtext(f"{{http://www.w3.org/2000/svg}}{label_tag}"), (source, label_tag)
     checked = 0
     for page, document in pages.items():
         # MkDocs renders 404.html with a site root base, unlike ordinary pages.
         if page.name == "404.html":
             continue
+        for source, alt in document.figures:
+            assert source and alt, (page, source, alt)
+            url = urlsplit(source)
+            assert not (url.scheme or url.netloc), (page, source)
+            asset = (page.parent / unquote(url.path)).resolve()
+            assert asset.is_relative_to(SITE.resolve()), (page, source)
+            if asset.suffix == ".svg":
+                image = ElementTree.parse(asset).getroot()
+                assert image.tag == "{http://www.w3.org/2000/svg}svg" and image.get("viewBox")
+                for label_tag in ("title", "desc"):
+                    assert image.findtext(f"{{http://www.w3.org/2000/svg}}{label_tag}"), (source, label_tag)
+            else:
+                assert asset.suffix == ".png", (page, source)
+                with asset.open("rb") as image:
+                    assert image.read(8) == b"\x89PNG\r\n\x1a\n", (page, source)
         for link in document.links:
             url = urlsplit(link)
             if url.scheme or url.netloc:

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 335" width="440" height="335" role="img" aria-labelledby="title desc">
+  <title id="title">BFS 按起点最少步数分层</title>
+  <desc id="desc">同一讲义图的层次。零步只有 S。一步是 B 和 A。两步是 C 和 G。三步才发现 D。图按真实队列顺序排列。</desc>
+  <style>text{font:17px system-ui,"Microsoft YaHei",sans-serif;fill:#243342}.head{font-weight:700;fill:#17344d}.level{fill:#eaf0f2;stroke:#9aafbc}.goal{fill:#f7e7d9;stroke:#9b492f}.path{stroke:#648095;stroke-width:2;fill:none}</style>
+  <rect width="440" height="335" rx="8" fill="#fffdf7"/>
+  <text class="head" x="20" y="30">等代价时，队列不会让远处插队</text>
+  <path class="path" d="M103 66v201m-5-6 5 6 5-6"/>
+  <rect class="level" x="128" y="48" width="283" height="45" rx="4"/>
+  <text x="22" y="76">0 步</text><text x="148" y="76">S · 起点</text>
+  <rect class="level" x="128" y="112" width="283" height="45" rx="4"/>
+  <text x="22" y="140">1 步</text><text x="148" y="140">B、A · 先清完这一层</text>
+  <rect class="goal" x="128" y="176" width="283" height="45" rx="4"/>
+  <text x="22" y="204">2 步</text><text x="148" y="204">C、G · 取到 G 时停止</text>
+  <rect class="level" x="128" y="240" width="283" height="45" rx="4"/>
+  <text x="22" y="268">3 步</text><text x="148" y="268">D · 已入队，尚未取出</text>
+  <text x="20" y="312">B 和 A 都能到 C，C 只在队列中出现一次。</text>
+</svg>

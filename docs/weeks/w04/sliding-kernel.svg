@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="322" viewBox="0 0 460 322" role="img" aria-labelledby="title desc">
+<title id="title">核滑动两步的手算</title>
+<desc id="desc">对三乘三图用二乘二核。核只用左上数减右下数。左上窗得到零，右上窗得到负一，所得全部特征图为零、负一、负一、零。</desc>
+<style>text{font:18px system-ui,"Microsoft YaHei",sans-serif;fill:#213344}.head{font-weight:bold}</style>
+<rect width="460" height="322" rx="9" fill="#f5f7f5"/>
+<text class="head" x="20" y="31">滑动窗口 · 同样的四个权重</text>
+<g><rect x="20" y="71" width="114" height="114" fill="#fffdf7" rx="0"/><rect x="20" y="71" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="39" y="96">1</text><rect x="58" y="71" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="77" y="96">2</text><rect x="96" y="71" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="115" y="96">0</text><rect x="20" y="109" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="39" y="134">0</text><rect x="58" y="109" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="77" y="134">1</text><rect x="96" y="109" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="115" y="134">3</text><rect x="20" y="147" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="39" y="172">2</text><rect x="58" y="147" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="77" y="172">1</text><rect x="96" y="147" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="115" y="172">1</text></g>
+<rect x="20" y="71" width="76" height="76" stroke="#a05037" stroke-width="3" fill="none"/>
+<rect x="58" y="71" width="76" height="76" stroke="#22597a" stroke-width="3" stroke-dasharray="7 4" fill="none"/>
+<g><rect x="189" y="71" width="76" height="76" fill="#fffdf7" rx="0"/><rect x="189" y="71" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="208" y="96">1</text><rect x="227" y="71" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="246" y="96">0</text><rect x="189" y="109" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="208" y="134">0</text><rect x="227" y="109" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="246" y="134">−1</text></g>
+<g><rect x="330" y="71" width="76" height="76" fill="#fffdf7" rx="0"/><rect x="330" y="71" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="349" y="96">0</text><rect x="368" y="71" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="387" y="96">−1</text><rect x="330" y="109" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="349" y="134">−1</text><rect x="368" y="109" width="38" height="38" fill="none" stroke="#8aa2ac"/><text text-anchor="middle" x="387" y="134">0</text></g>
+<text x="21" y="210">输入小图</text><text x="188" y="178">固定核</text><text x="329" y="178">特征图</text>
+<text x="20" y="247" fill="#a05037">实线左上窗：1×1 + 2×0 + 0×0 + 1×(−1) = 0</text>
+<text x="20" y="278" fill="#22597a">虚线右上窗：2×1 + 0×0 + 1×0 + 3×(−1) = −1</text>
+<text x="20" y="307">其余两格用同一组权重。</text>
+</svg>

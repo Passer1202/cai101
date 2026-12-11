@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="330" viewBox="0 0 450 330" role="img" aria-labelledby="title desc">
+  <title id="title">下一字符预测与序列概率</title>
+  <desc id="desc">生成 ab 的三步是给定起点预测 a，给定前缀 .a 预测 b，给定前缀 .ab 预测终止符。Bigram 每步只查看最右一个字符。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#396961"/></marker>
+  </defs>
+  <rect width="450" height="330" rx="12" fill="#fbfaf4"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#25382e" font-size="16">
+    <text x="20" y="33" font-size="19" font-weight="700">序列是一次次条件预测</text>
+    <rect x="20" y="56" width="408" height="52" rx="7" fill="#eff5ed" stroke="#88a398"/>
+    <rect x="20" y="124" width="408" height="52" rx="7" fill="#eff5ed" stroke="#88a398"/>
+    <rect x="20" y="192" width="408" height="52" rx="7" fill="#eff5ed" stroke="#88a398"/>
+    <text x="37" y="86" font-size="18" >已知  .       →  选择 a</text>
+    <text x="284" y="86" font-size="16" >P(a | .)</text>
+    <text x="37" y="154" font-size="18" >已知  .a     →  选择 b</text>
+    <text x="284" y="154" font-size="16" >P(b | a)</text>
+    <text x="37" y="222" font-size="18" >已知  .ab   →  选择 .</text>
+    <text x="284" y="222" font-size="16" >P(. | b)</text>
+    <path d="M225 108 V124" fill="none" stroke="#396961" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M225 176 V192" fill="none" stroke="#396961" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="20" y="276" font-size="17" >Bigram 只保留前缀末字符。</text>
+    <text x="20" y="303" font-size="16" >三步都发生的概率，是右侧三项的乘积。</text>
+  </g>
+</svg>

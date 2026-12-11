@@ -1,11 +1,17 @@
 # W4 学习资料
 
-按顺序学习。时间均为估计，包含在本周学习预算内。
+**必读。** 从[讲义](lecture.md)的 RGB 表开始，按顺序走过三个代码示例。再到[实验手册](lab.md)启动 Notebook，核对合成单批、真实数据与 T1 的形状。这条路线可以独立完成本周准备，预计读课、手算和自测约 65 分钟，留余量给环境和动手。
 
-1. **约 35 分钟**。先读[本周讲义](lecture.md)，用 B=2 推出逐层形状，手算一个权重的变化，再运行实验 Notebook 开头的单批观察。该过程替代整段重看 PyTorch 的网络构建和优化入门。
-2. **约 20 分钟**。读 [CS50 AI · Convolutional Neural Networks](https://cs50.harvard.edu/ai/notes/5/#convolutional-neural-networks)，找出卷积如何复用参数、池化如何缩小特征图。前面的损失与梯度下降章节按需回顾，下方的 TensorFlow 代码可跳过。
-3. **约 25 分钟**。用 [PyTorch · Optimization Loop](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html#optimization-loop) 核对梯度清除和更新顺序，再看 [Saving and Loading Model Weights](https://docs.pytorch.org/tutorials/beginner/basics/saveloadrun_tutorial.html#saving-and-loading-model-weights)，确认参数字典的用途。
-4. **约 10 分钟**。用 [torchvision · GTSRB](https://docs.pytorch.org/vision/stable/generated/torchvision.datasets.GTSRB.html) 的 `split`、`transform`、`download` 参数核对数据来路。区分官方 train/test 与本课从 train 内另划的验证集。
-- **选读 · 10 分钟**。[CS50 Traffic](https://cs50.harvard.edu/ai/projects/5/traffic/) 的 Background，了解改编来源。课程实现使用 PyTorch。
+## 遇到问题时查阅
 
-学习预算余下约 45 分钟用于做讲义自查、重算尾批统计，以及打开[实验手册](lab.md)逐项确认要改的函数和预期输出。
+| 想解决的问题 | 可查资料 |
+|---|---|
+| 一个小核怎样提取局部特征？池化保留了什么？ | [CS50 AI · Neural Networks](https://cs50.harvard.edu/ai/notes/5/) 的 Computer Vision 和 Convolutional Neural Networks 两节。课程原材料用 TensorFlow，本课用 PyTorch。 |
+| `forward` 与调用模型实例是什么关系？ | [PyTorch · Build the Neural Network](https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html) 的 Define the Class 和 Model Layers。 |
+| 训练的清梯度、反传、更新分别做了什么？ | [PyTorch · Optimizing Model Parameters](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html) 的 Optimization Loop。 |
+| 怎么把权重装进一个新模型并运行？ | [PyTorch · Save and Load the Model](https://docs.pytorch.org/tutorials/beginner/basics/saveloadrun_tutorial.html) 的 Saving and Loading Model Weights。 |
+| 图像是怎样读入的？ | [torchvision · GTSRB](https://docs.pytorch.org/vision/stable/generated/torchvision.datasets.GTSRB.html) 的参数定义及[GTSRB 官方说明](https://benchmark.ini.rub.de/gtsrb_dataset.html)。 |
+
+## 拓展
+
+想进一步计算卷积输出大小时，可看 [PyTorch 的 Conv2d 参数和形状公式](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)。能稳定运行小模型后，再尝试解释错误样本来自光照、角度、分辨率，还是模型无法区分相近图案。不需要在 W4 增加复杂模型。

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 338" width="440" height="338" role="img" aria-labelledby="title desc">
+  <title id="title">智能体和环境怎样交换信息</title>
+  <desc id="desc">智能体观察状态 s，按策略选动作 a。环境执行动作并返回奖励 r 和新状态 s′。未终局时使用新状态继续，训练时也用反馈修正估计。</desc>
+  <style>text{font:17px system-ui,"Microsoft YaHei",sans-serif;fill:#243342}.head{font-weight:700;fill:#17344d}.box{fill:#eaf0f2;stroke:#9aafbc}.flow{fill:none;stroke:#476b85;stroke-width:2}</style>
+  <rect width="440" height="338" rx="8" fill="#fffdf7"/>
+  <rect class="box" x="55" y="25" width="330" height="72" rx="6"/>
+  <text class="head" x="72" y="53">智能体 · 观察状态 s</text>
+  <text x="72" y="79">根据当前策略选动作 a</text>
+  <path class="flow" d="M220 98v48m-7-7 7 7 7-7"/>
+  <text x="236" y="130">执行动作 a</text>
+  <rect class="box" x="55" y="151" width="330" height="72" rx="6"/>
+  <text class="head" x="72" y="179">环境 · 按规则推进</text>
+  <text x="72" y="205">给出奖励 r、新状态 s′ 和终局信号</text>
+  <path class="flow" d="M220 225v44H21V61h31m-7-7 7 7-7 7"/>
+  <text x="52" y="296">训练时，用反馈修正对这次选择的估计。</text>
+  <text x="52" y="320">未结束时，从新状态继续选择。</text>
+</svg>
