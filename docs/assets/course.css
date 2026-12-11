@@ -16,7 +16,8 @@
   --rule: #cdd3d6;
   --wash: #eaf0f2;
   --mark: #9b492f;
-  --hand: "CAI Course Hand", "KaiTi", "STKaiti", serif;
+  --reading-font: system-ui, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --hand: "CAI Course Hand", var(--reading-font);
 }
 
 html { scroll-padding-top: 5rem; }
@@ -24,7 +25,7 @@ html { scroll-padding-top: 5rem; }
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-family: var(--reading-font);
   font-size: 1rem;
   line-height: 1.8;
 }
@@ -78,9 +79,15 @@ body > .container { max-width: 1100px; }
 }
 
 h1, h2, h3 {
-  font-family: var(--hand);
   color: var(--pen-dark);
   line-height: 1.24;
+  font-weight: 650;
+}
+
+/* The bundled font is a subset for display text and page titles. */
+[role="main"] h1,
+.homepage [role="main"] h2 {
+  font-family: var(--hand);
   font-weight: 400;
 }
 
