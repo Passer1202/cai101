@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="418" viewBox="0 0 420 418" role="img" aria-labelledby="title desc">
+  <title id="title">Nim 单堆三件对局及其三次 Q 值更新</title>
+  <desc id="desc">A 从剩 3 件取 1 件，B 从剩 2 件取 1 件，A 从剩 1 件取最后 1 件而输。B 取完更新 A 在剩 3 件的动作，下一状态剩 1 件，奖励 0。终局再更新 A 在剩 1 件的动作，奖励负 1；B 在剩 2 件的动作，奖励正 1。终局未来值为 0。</desc>
+  <style>
+    text{font-family:system-ui,sans-serif;fill:#213541}
+    .panel{fill:#fafcfb;stroke:#bccacb}
+    .move{fill:#eaf4f7;stroke:#bdd0d7}
+    .terminal{fill:#fbf0e6;stroke:#d7bba8}
+    .title{font-size:18px;font-weight:700}
+    .normal{font-size:15px}
+    .state{font-family:ui-monospace,monospace;font-size:18px;font-weight:700}
+    .event{font-size:15px;font-weight:700}
+    .reward{fill:#773b20;font-size:16px;font-weight:700}
+  </style>
+  <rect class="panel" x="4" y="4" width="412" height="410" rx="12"/>
+  <text class="title" x="22" y="36">单堆示意 · 每次从第 0 堆取 1 件</text>
+  <rect class="move" x="20" y="55" width="380" height="60" rx="7"/>
+  <text class="event" x="34" y="78">① A 取 1 件</text>
+  <text class="state" x="314" y="78">[3]→[2]</text>
+  <text class="normal" x="34" y="100">轮到 B。B 尚无旧动作，暂不更新。</text>
+  <rect class="move" x="20" y="123" width="380" height="91" rx="7"/>
+  <text class="event" x="34" y="148">② B 取 1 件</text>
+  <text class="state" x="314" y="148">[2]→[1]</text>
+  <text class="normal" x="34" y="173">轮到 A。用 A 的新状态 [1] 回看旧动作。</text>
+  <text class="reward" x="34" y="197">更新 A：[3], (0,1) · 奖励 0</text>
+  <rect class="terminal" x="20" y="222" width="380" height="168" rx="7"/>
+  <text class="event" x="34" y="249">③ A 取 1 件</text>
+  <text class="state" x="314" y="249">[1]→[0]</text>
+  <text class="normal" x="34" y="274">A 拿走最后一件而输。双方下一状态为终局。</text>
+  <text class="reward" x="34" y="305">先更新 A：[1], (0,1) · 奖励 −1</text>
+  <text class="reward" x="34" y="333">再更新 B：[2], (0,1) · 奖励 +1</text>
+  <text class="normal" x="34" y="361">终局无合法动作，最佳未来值为 0。</text>
+</svg>

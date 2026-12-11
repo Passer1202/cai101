@@ -2,12 +2,14 @@
 
 交付 Baseline 与两个公平的对照、验证集选择过程和选中方案的独立测试结果。预算 9 小时｜学习 1.75 小时，编程运行调试 5 小时，整理 1.5 小时，讨论 0.75 小时。
 
+时间为估计。用约 15 分钟判读示意曲线、写比较表，替代重看 W4 的优化循环；用约 10 分钟检查配置差异，避免启动无效对照。实践预留约 45 分钟排错。
+
 进入 W4 的 `labs/w04-w05-traffic`，沿用虚拟环境和数据。运行 `python -m jupyter lab traffic.ipynb`。只需编辑原 Notebook 的 W5 配置和观察单元；`experiment.py` 提供运行、比较和最终测试，`model.py` 沿用 W4 的实现。修改模块后重启内核再 Run All。
 
-1. **W05-T1 固定 Baseline**：填入 W4 的 `BASELINE_ID`，或让 Notebook 重新运行一次。核对 `profile`、seed、训练轮数、批大小、设备和拆分 ID。记录本次比较的固定量与选择标准。
-2. **W05-T2 学习率**：在 `lr_config` 用 `replace` 从同一 `config` 只改 `learning_rate`。先写出改动理由。
-3. **W05-T3 增强**：在 `augment_config` 从原始配置只改 `augment`，开启训练图像的小角度随机旋转。打开 `RUN_W05` 运行。未完成改动会报 TODO，比较时其他字段不一致会报 `ValueError`。比较表应有三行，且记录同一拆分与源码指纹。
-4. **W05-T4 选择与最后评估**：依据最终轮验证指标写明选中方案、三组观察和至少一个局限。填写 `SELECTED_NAME` 后开启 `RUN_FINAL_TEST`。预期在选中运行目录得到 `test.json`，含官方测试样本数、损失与准确率。
+1. **W05-T1 固定 Baseline**。填入 W4 的 `BASELINE_ID`（`runs/运行ID/result.json` 目录名），或让 Notebook 重新跑一次。此时保持 `RUN_W05 = False`。检查 Baseline 记录中 `history` 有 3 行（默认 small）、`split_id` 和 `code_digest` 非空。记下 `profile`、seed、轮数、批大小和设备，并预先写好选择标准。若找不到 ID，确认 Notebook 启动目录和 W4 是否保存成功。
+2. **W05-T2 学习率**。在 Notebook 改 `lr_config`，输入为 Baseline 的 `config`，输出是只在 `learning_rate` 上不同的副本。例如从 0.001 改到 0.003，同时增强保持关闭。先在一个临时单元打印 `config` 和副本，预期 CPU、seed、轮数和批大小都相同。
+3. **W05-T3 增强**。从同一 Baseline 的 `config` 生成 `augment_config`，只开启旋转。启动前对照打印两组配置，旋转组应保留 Baseline 的学习率。再开启 `RUN_W05`，保持 `RUN_FINAL_TEST = False`。预期比较表 3 行，使用相同的拆分与代码指纹。带任务号的 TODO 表示配置未填写；`ValueError` 时先排查是否从学习率组继续修改，或 W4 后是否改过正式模型代码。
+4. **W05-T4 选择与最后评估**。输入为比较表的最终轮验证指标。先按约定写出选中运行名称、三组观察和一个局限，再填写 `SELECTED_NAME`，开启一次 `RUN_FINAL_TEST`。例如讲义的示意数据会选 B，实际选择用自己的验证指标。预期选中目录生成 `test.json`，其中 `run_id` 与选择一致，并有测试样本数、损失、准确率。数据读取失败先检查 W4 的缓存说明。看到测试指标后停止调参。
 
 必做验收三组实验均有可回溯记录、比较符合单变量设计、测试只用于选定方案。可以报告无改善。第三组变化与多 seed 为选做。
 

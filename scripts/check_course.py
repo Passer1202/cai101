@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 from zipfile import ZipFile
 
 from yaml import safe_load
@@ -17,6 +18,7 @@ class Document(HTMLParser):
         super().__init__()
         self.links = set()
         self.ids = set()
+        self.figures = []
         self.labels = {"title": "", "h1": ""}
         self.active_label = None
 
@@ -27,6 +29,8 @@ class Document(HTMLParser):
         for name in ("href", "src"):
             if attrs.get(name):
                 self.links.add(attrs[name])
+        if tag == "img" and "teaching-figure" in attrs.get("class", "").split():
+            self.figures.append((attrs.get("src"), attrs.get("alt")))
         if tag in self.labels:
             self.active_label = tag
 
@@ -55,6 +59,14 @@ def inspect_site(config):
                 "h1": heading,
                 "title": f"{heading} - {config['site_name']}",
             }, (path, pages[path.resolve()].labels)
+            if name == "lecture":
+                assert pages[path.resolve()].figures, f"Missing teaching figure: {path}"
+                for source, alt in pages[path.resolve()].figures:
+                    assert source and alt and not urlsplit(source).scheme, (path, source, alt)
+                    image = ElementTree.parse(path.parent / unquote(source)).getroot()
+                    assert image.tag == "{http://www.w3.org/2000/svg}svg" and image.get("viewBox")
+                    for label_tag in ("title", "desc"):
+                        assert image.findtext(f"{{http://www.w3.org/2000/svg}}{label_tag}"), (source, label_tag)
     checked = 0
     for page, document in pages.items():
         # MkDocs renders 404.html with a site root base, unlike ordinary pages.

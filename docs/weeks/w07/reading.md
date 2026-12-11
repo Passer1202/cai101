@@ -1,5 +1,9 @@
 # W7 学习资料
 
+## 阅读顺序
+
+先读[本课 W7 讲义](lecture.md)并手推图 1（估计 35 分钟），确认两条乘法输入边都通向同一个 x。再按下表观看，在反传段暂停预测下一条边会收到多少梯度。观看后在[实验手册](lab.md)查 TODO 和运行顺序，从 Notebook 的写前观察起步。
+
 ## 必看视频
 
 Andrej Karpathy 的 [Zero to Hero 第一讲 · Building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0)。以下片段共约 60 分钟，留出约 5 分钟暂停手算。链接会跳到起点，到右侧时刻即可暂停。
@@ -16,5 +20,5 @@ Andrej Karpathy 的 [Zero to Hero 第一讲 · Building micrograd](https://www.y
 
 ## 进一步阅读
 
-- **必读 · 20 分钟**。[本课 W7 讲义](lecture.md) 与实验手册。先手算共享节点梯度，再决定如何判断重复反传。
+- **回顾**。用本地三节点例子解释梯度为什么要累加。第一次练习只推这一个图，视频中的神经元推导和后续训练均无需另抄。
 - **完成后选读 · 15 分钟**。[Micrograd 官方仓库](https://github.com/karpathy/micrograd) 阅读 README 中的示例，比较标量运算与小网络的联系。

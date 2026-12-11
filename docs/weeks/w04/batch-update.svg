@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 457" width="490" height="457" role="img" aria-labelledby="title desc">
+  <title id="title">两条合成输入的一次更新</title>
+  <desc id="desc">两条特征分别为 1、0 与 0、1，标签是 0 和 1。零权重的输出全零，交叉熵损失约 0.6931，第一类第一个权重梯度为负 0.25。以学习率 0.4 更新后它为 0.10，重新前向时损失约 0.5981。</desc>
+  <style>
+    text { font-family: system-ui, "Microsoft YaHei", sans-serif; fill: #243342; }
+    .heading { font-size: 26px; font-weight: 650; }
+    .label { font-size: 21px; }
+    .value { font: 650 23px ui-monospace, Consolas, "Microsoft YaHei", sans-serif; fill: #173c57; }
+  </style>
+  <rect width="490" height="457" rx="18" fill="#fbf8f0"/>
+  <text x="20" y="40" class="heading">示意数据 · 单批参数更新</text>
+  <rect x="20" y="61" width="450" height="376" rx="12" fill="#fffdf7" stroke="#cdd3d6"/>
+  <path d="M67 103V405" stroke="#849bab" stroke-width="2"/>
+  <g fill="#224e76">
+    <circle cx="67" cy="108" r="15"/><circle cx="67" cy="179" r="15"/>
+    <circle cx="67" cy="250" r="15"/><circle cx="67" cy="321" r="15"/>
+    <circle cx="67" cy="392" r="15"/>
+  </g>
+  <g font-size="20" text-anchor="middle">
+    <text x="67" y="115" style="fill:#fff">1</text><text x="67" y="186" style="fill:#fff">2</text>
+    <text x="67" y="257" style="fill:#fff">3</text><text x="67" y="328" style="fill:#fff">4</text>
+    <text x="67" y="399" style="fill:#fff">5</text>
+  </g>
+  <g class="label">
+    <text x="100" y="98">合成特征 x 与标签</text>
+    <text x="100" y="169">前向得到 logits</text>
+    <text x="100" y="240">交叉熵为一个标量</text>
+    <text x="100" y="311">反传写入参数梯度</text>
+    <text x="100" y="382">SGD 修改权重（步长 0.4）</text>
+  </g>
+  <g class="value">
+    <text x="100" y="126">[[1,0],[0,1]] / [0,1]</text>
+    <text x="100" y="197">[[0,0],[0,0]]</text>
+    <text x="100" y="268">loss ≈ 0.6931</text>
+    <text x="100" y="339">grad[0,0] = −0.25</text>
+    <text x="100" y="410">w[0,0]: 0.00 → 0.10</text>
+  </g>
+</svg>

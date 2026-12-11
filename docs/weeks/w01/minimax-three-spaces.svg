@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 530" width="440" height="530" role="img" aria-labelledby="title desc">
+  <title id="title">井字棋三空格的 Minimax 树</title>
+  <desc id="desc">X 先试三个空格。三条边到 O 的回合，依次取最小值 0、负 1、负 1。X 的根取 0，动作是第一条边的 (1,2)。每张卡列出 O 的两个后继以及必要的最后一步。</desc>
+  <style>
+    text { font: 17px system-ui, "Microsoft YaHei", sans-serif; fill: #243342; }
+    .heading { font-weight: 650; fill: #17344d; }
+    .board { font: 20px ui-monospace, monospace; text-anchor: middle; }
+    .return { fill: #9b492f; font-weight: 700; }
+    .branch { fill: #fffdf7; stroke: #b6c3ca; }
+    .line { fill: none; stroke: #65839a; stroke-width: 1.65; }
+  </style>
+  <rect width="440" height="530" rx="8" fill="#f6f8f5"/>
+  <rect x="18" y="16" width="404" height="105" rx="6" fill="#eaf0f2" stroke="#9aafbc"/>
+  <path d="M62 28v81m26-81v81M34 55h81M34 82h81" stroke="#7d93a5"/>
+  <text class="board" x="47" y="49">X</text><text class="board" x="75" y="49">O</text><text class="board" x="101" y="49">X</text>
+  <text class="board" x="47" y="76">O</text><text class="board" x="75" y="76">O</text><text class="board" x="101" y="76">·</text>
+  <text class="board" x="47" y="103">·</text><text class="board" x="75" y="103">X</text><text class="board" x="101" y="103">·</text>
+  <text class="heading" x="139" y="46">根节点 · X 回合</text>
+  <text x="139" y="72">max(0, −1, −1) = 0</text>
+  <text class="return" x="139" y="99">选择 (1,2)，双方最优时平局</text>
+  <path class="line" d="M28 128v335m0-269h17m-17 134h17m-17 134h17m-23-324 6-10 6 10"/>
+  <rect class="branch" x="45" y="135" width="378" height="118" rx="6"/>
+  <text class="heading" x="60" y="161">X (1,2) → O 回合</text>
+  <text x="60" y="187">O (2,0) → X (2,2) → X 胜 +1</text>
+  <text x="60" y="214">O (2,2) → X (2,0) → 平局 0</text>
+  <text class="return" x="60" y="239">↑ 回传 min(+1, 0) = 0</text>
+  <rect class="branch" x="45" y="269" width="378" height="118" rx="6"/>
+  <text class="heading" x="60" y="295">X (2,0) → O 回合</text>
+  <text x="60" y="321">O (1,2) → O 胜 −1</text>
+  <text x="60" y="348">O (2,2) → X (1,2) → 平局 0</text>
+  <text class="return" x="60" y="373">↑ 回传 min(−1, 0) = −1</text>
+  <rect class="branch" x="45" y="403" width="378" height="118" rx="6"/>
+  <text class="heading" x="60" y="429">X (2,2) → O 回合</text>
+  <text x="60" y="455">O (1,2) → O 胜 −1</text>
+  <text x="60" y="482">O (2,0) → X (1,2) → X 胜 +1</text>
+  <text class="return" x="60" y="507">↑ 回传 min(−1, +1) = −1</text>
+</svg>

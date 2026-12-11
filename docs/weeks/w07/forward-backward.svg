@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="426" viewBox="0 0 420 426" role="img" aria-labelledby="title desc">
+  <title id="title">x=3 时的前向计算和反向梯度</title>
+  <desc id="desc">前向：x=3，x 作为两个输入相乘得到 u=9，u 加 x 得到 y=12。反向：从 y.grad=1 开始，给 u 和 x 各加 1。u 再沿乘法的两个输入边给同一个 x 各加 3，x.grad 最终为 7。实线为前向依赖，虚线为梯度贡献。</desc>
+  <defs>
+    <marker id="forward" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#174455"/>
+    </marker>
+    <marker id="backward" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#7e381b"/>
+    </marker>
+    <style>
+      text{font-family:system-ui,sans-serif;fill:#17313a}
+      .panel{stroke:#beced0;fill:#fafcfb}
+      .heading{font-size:19px;font-weight:700}
+      .caption{font-size:13px}
+      .reverse{fill:#7e381b}
+      .node{fill:#fff;stroke:#90aeb0;stroke-width:1.5}
+      .value{font-family:ui-monospace,monospace;font-size:17px;font-weight:700;text-anchor:middle}
+      .kind{font-size:14px;text-anchor:middle}
+      .data{fill:none;stroke:#174455;stroke-width:1.7;marker-end:url(#forward)}
+      .grad{fill:none;stroke:#7e381b;stroke-width:1.7;stroke-dasharray:4 3;marker-end:url(#backward)}
+      .number{font-family:ui-monospace,monospace;font-size:15px;font-weight:700;fill:#7e381b;text-anchor:middle}
+    </style>
+  </defs>
+  <rect class="panel" x="4" y="4" width="412" height="188" rx="12"/>
+  <text class="heading" x="22" y="32">① 前向：先算数值</text>
+  <text class="caption" x="22" y="54">实线指向产生新值的节点</text>
+  <rect class="node" x="22" y="80" width="88" height="62" rx="8"/>
+  <rect class="node" x="166" y="80" width="88" height="62" rx="8"/>
+  <rect class="node" x="310" y="80" width="88" height="62" rx="8"/>
+  <text class="value" x="66" y="106">x=3</text>
+  <text class="kind" x="66" y="129">输入</text>
+  <text class="value" x="210" y="106">u=9</text>
+  <text class="kind" x="210" y="129">x × x</text>
+  <text class="value" x="354" y="106">y=12</text>
+  <text class="kind" x="354" y="129">u + x</text>
+  <path class="data" d="M110 98 H165"/>
+  <path class="data" d="M110 125 H165"/>
+  <path class="data" d="M254 111 H309"/>
+  <path class="data" d="M66 142 V161 Q66 171 76 171 H344 Q354 171 354 161 V143"/>
+  <rect class="panel" x="4" y="205" width="412" height="217" rx="12"/>
+  <text class="heading" x="22" y="234">② 反向：收集梯度</text>
+  <text class="caption reverse" x="22" y="255">虚线指向接收贡献的输入</text>
+  <rect class="node" x="22" y="280" width="88" height="65" rx="8"/>
+  <rect class="node" x="166" y="280" width="88" height="65" rx="8"/>
+  <rect class="node" x="310" y="280" width="88" height="65" rx="8"/>
+  <text class="value" x="66" y="305">x.grad</text>
+  <text class="number" x="66" y="330">7</text>
+  <text class="value" x="210" y="305">u.grad</text>
+  <text class="number" x="210" y="330">1</text>
+  <text class="value" x="354" y="305">y.grad</text>
+  <text class="number" x="354" y="330">1</text>
+  <text class="number" x="138" y="284">+3</text>
+  <path class="grad" d="M166 292 H111"/>
+  <text class="number" x="138" y="316">+3</text>
+  <path class="grad" d="M166 324 H111"/>
+  <text class="number" x="282" y="299">+1</text>
+  <path class="grad" d="M310 308 H255"/>
+  <path class="grad" d="M354 345 V368 Q354 378 344 378 H76 Q66 378 66 368 V346"/>
+  <text class="number" x="210" y="401">+1</text>
+</svg>

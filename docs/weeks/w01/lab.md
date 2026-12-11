@@ -2,6 +2,8 @@
 
 完成后现场选择 X 或 O 与程序对局，并用测试检验立即获胜、防守、平局和需要多步前瞻的决策。预算 8 小时｜学习与基础检查 2 小时，环境、编程调试 4.5 小时，整理 0.75 小时，讨论 0.75 小时。
 
+时间为估计。学习中用 20 分钟手推讲义的三空格树及试验复制，替代约 15 分钟重复阅读 Minimax 和约 5 分钟泛读项目说明。编程先跑局部检查，预留约 45 分钟调试。
+
 ## 开始与文件地图
 
 按[环境准备](../../setup.md)建虚拟环境并安装基础依赖。从课程仓库运行 `cd labs/w01-tictactoe`，或将[实验包](../../downloads/w01-tictactoe.zip)解压后进入同名目录。
@@ -11,14 +13,21 @@ python -m unittest -v
 python runner_course.py
 ```
 
-前一命令初次应报带 `W01-Tn` 的 TODO。后一命令获取 CS50 2023 官方分发包并启动其原版 `runner.py`；窗口可先选择 X 或 O，后续走棋依赖 TODO。下载失败时按报错给出的地址把 `tictactoe.zip` 放到实验目录。修改 `tictactoe.py`，用 `test_lab.py` 看例子，无需修改启动器和上游窗口。
+前一命令初次应报带 `W01-Tn` 的 TODO，表示进入了尚待实现的函数。找不到 `pygame` 或下载失败属于环境问题。后一命令获取 CS50 2023 官方分发包并启动其原版 `runner.py`，窗口可先选择 X 或 O。下载失败时按报错给出的地址把 `tictactoe.zip` 放到实验目录。先改 `tictactoe.py` 并跑小检查，最后打开窗口。
 
 ## 任务
 
-1. **基础检查（上限 30 分钟）**：写一个函数遍历二维列表数空格，分别对空棋盘和满棋盘调用。用 `f(n)=n+f(n-1)` 画出 `f(3)` 的调用栈，给出基本情况和返回值。
-2. **W01-T1 状态与终局**：以合法棋盘为输入，实现 `player/winner/terminal/utility`。检查空棋盘轮到 X、O 斜线获胜、满盘平局。运行 `python -m unittest -v test_lab.W01.test_t1_state`。
-3. **W01-T2 动作和转移**：返回合法空格集合，终局集合为空。落子得到新棋盘，非法动作抛 `ValueError`。运行 `python -m unittest -v test_lab.W01.test_t2_copy`。
-4. **W01-T3 Minimax**：棋局非终止时返回最优动作，终局返回 `None`。运行 `python -m unittest -v test_lab.W01.test_t3_decisions test_lab.W01.test_t3_lookahead`，然后实际对局。前瞻测试中，X 要制造两个下一步获胜点，O 要避开对手的双重威胁。存在多个同样最优的动作时，返回其中任意一个即可。Alpha-Beta 剪枝选做，需比较扩展节点数并确认初始分数不变。
+三空格输入可在 Python 交互环境直接使用。
+
+```python
+import tictactoe as t
+b = [["X", "O", "X"], ["O", "O", None], [None, "X", None]]
+```
+
+1. **基础检查（上限 30 分钟）**。分别数空棋盘、上面的 `b` 与满盘的空位，应为 9、3、0。用讲义树的任一分支标出基本情况，再用一条箭头表示返回。这个操作替代另外手算一个无关递归题。
+2. **W01-T1 状态与终局**。先做 `player` 与 `winner`，预期 `t.player(b) == "X"` 且 `t.winner(b) is None`。再写 `terminal` 和终局评分 `utility`。将 X 放到 `(2,0)`、O 放到 `(1,2)` 的棋盘直接录入，预期仍有一空格但 `terminal` 为真，`utility` 为 −1。若判成未结束，先看赢家检查。运行 `python -m unittest -v test_lab.W01.test_t1_state`。
+3. **W01-T2 动作与转移**。先查 `t.actions(b)` 为 `{(1,2),(2,0),(2,2)}`，终局动作集为空。再做 `copy = t.result(b, (1,2))`，比较 `copy[1][2] == "X"` 与 `b[1][2] is None`。在 `copy` 上重复同一动作应抛 `ValueError`。原棋盘跟着变时，优先查内层列表复制。运行 `python -m unittest -v test_lab.W01.test_t2_copy`。
+4. **W01-T3 Minimax**。先让已终局的输入返回 `None`，再试只有一个空格的棋盘。扩大到 `b`，调试时只记录根分支的三条回传值 0、−1、−1，预期 `t.minimax(b) == (1,2)`。分数全反时检查 O 层是否取最小，递归停不下时检查每次落子是否减少空格。运行 `python -m unittest -v test_lab.W01.test_t3_decisions test_lab.W01.test_t3_lookahead`，再运行界面对局。存在并列最优时任选其一。Alpha-Beta 剪枝选做，需比较扩展节点数并确认初始分数不变。
 
 ## 提交与验收
 

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 452" width="416" height="452" role="img" aria-labelledby="title desc">
+  <title id="title">扫雷局部棋盘的两轮直接推理</title>
+  <desc id="desc">翻开的左角为 0、右角为 1，上排中间已知安全。未知的下排为 a、b、c。左角约束 a、b 都安全，删去 b 后右角约束只剩 c 一颗雷，标雷后约束为空。</desc>
+  <style>
+    text { font: 17px system-ui, "Microsoft YaHei", sans-serif; fill: #243342; }
+    .heading { font-weight: 650; fill: #17344d; }
+    .cell { font: 700 22px system-ui, sans-serif; text-anchor: middle; }
+    .panel { fill: #fffdf7; stroke: #b6c3ca; }
+    .edge { fill: none; stroke: #627d90; stroke-width: 2; }
+    .change { fill: #87462d; }
+  </style>
+  <rect width="416" height="452" rx="8" fill="#f6f8f5"/>
+  <text class="heading" x="20" y="31">2 × 3 局部棋盘 · 教学例子</text>
+  <g stroke="#6d8798">
+    <rect x="20" y="48" width="48" height="42" fill="#eaf0f2"/>
+    <rect x="68" y="48" width="48" height="42" fill="#eaf0f2"/>
+    <rect x="116" y="48" width="48" height="42" fill="#eaf0f2"/>
+    <rect x="20" y="90" width="48" height="42" fill="#fffdf7"/>
+    <rect x="68" y="90" width="48" height="42" fill="#fffdf7"/>
+    <rect x="116" y="90" width="48" height="42" fill="#fffdf7"/>
+  </g>
+  <text class="cell" x="44" y="77">0</text><text class="cell" x="92" y="77">S</text><text class="cell" x="140" y="77">1</text>
+  <text class="cell" x="44" y="119">a</text><text class="cell" x="92" y="119">b</text><text class="cell" x="140" y="119">c</text>
+  <text x="181" y="71">0、1 已翻开</text>
+  <text x="181" y="96">S 已知安全</text>
+  <text x="181" y="121">a、b、c 仍未知</text>
+  <rect class="panel" x="20" y="149" width="376" height="79" rx="5"/>
+  <text class="heading" x="34" y="174">开始 · 排除已知的 S</text>
+  <text x="34" y="203">左角 ({a,b}, 0)　右角 ({b,c}, 1)</text>
+  <path class="edge" d="M208 229v18m-6-6 6 6 6-6"/>
+  <rect class="panel" x="20" y="250" width="376" height="79" rx="5"/>
+  <text class="heading" x="34" y="275">第 1 轮 · a、b 安全</text>
+  <text class="change" x="34" y="304">右句删 b，计数仍为 1 → ({c}, 1)</text>
+  <path class="edge" d="M208 330v18m-6-6 6 6 6-6"/>
+  <rect class="panel" x="20" y="351" width="376" height="79" rx="5"/>
+  <text class="heading" x="34" y="376">第 2 轮 · c 是雷</text>
+  <text class="change" x="34" y="405">右句删 c 并减 1 → (∅, 0)，清理</text>
+</svg>

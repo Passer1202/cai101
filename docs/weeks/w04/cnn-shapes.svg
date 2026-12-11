@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 548" width="490" height="548" role="img" aria-labelledby="title desc">
+  <title id="title">小型 CNN 逐层形状</title>
+  <desc id="desc">输入 B 乘 3 乘 32 乘 32，卷积到 16 通道，池化到 16 方格，再卷积到 32 通道，池化到 8 方格，展平为 2048 个值，分类为 43 个分数。</desc>
+  <style>
+    text { font-family: system-ui, "Microsoft YaHei", sans-serif; fill: #243342; }
+    .heading { font-size: 27px; font-weight: 650; }
+    .label { font-size: 20px; }
+    .shape { font: 700 23px ui-monospace, Consolas, monospace; fill: #193c59; }
+    .row { fill: #fffdf7; stroke: #cdd3d6; }
+    .step { fill: #eaf0f2; }
+  </style>
+  <rect width="490" height="548" rx="18" fill="#fbf8f0"/>
+  <text x="20" y="40" class="heading">图像批次 → 类别分数</text>
+  <rect x="20" y="61" width="450" height="470" rx="12" class="row"/>
+  <path d="M40 102V491" stroke="#849bab" stroke-width="2"/>
+  <g class="step" stroke="#224e76" stroke-width="2">
+    <circle cx="40" cy="96" r="6"/><circle cx="40" cy="162" r="6"/>
+    <circle cx="40" cy="228" r="6"/><circle cx="40" cy="294" r="6"/>
+    <circle cx="40" cy="360" r="6"/><circle cx="40" cy="426" r="6"/>
+    <circle cx="40" cy="492" r="6"/>
+  </g>
+  <path d="M60 129H450 M60 195H450 M60 261H450 M60 327H450 M60 393H450 M60 459H450"
+        stroke="#d4dadd" stroke-dasharray="4 4"/>
+  <g class="label">
+    <text x="63" y="104">RGB 输入</text>
+    <text x="63" y="169">卷积 + ReLU</text>
+    <text x="63" y="235">2×2 最大池化</text>
+    <text x="63" y="301">卷积 + ReLU</text>
+    <text x="63" y="367">2×2 最大池化</text>
+    <text x="63" y="433">展平</text>
+    <text x="63" y="499">线性分类头</text>
+  </g>
+  <g class="shape">
+    <text x="450" y="104" text-anchor="end">[B, 3, 32, 32]</text>
+    <text x="450" y="169" text-anchor="end">[B, 16, 32, 32]</text>
+    <text x="450" y="235" text-anchor="end">[B, 16, 16, 16]</text>
+    <text x="450" y="301" text-anchor="end">[B, 32, 16, 16]</text>
+    <text x="450" y="367" text-anchor="end">[B, 32, 8, 8]</text>
+    <text x="450" y="433" text-anchor="end">[B, 2048]</text>
+    <text x="450" y="499" text-anchor="end">[B, 43]</text>
+  </g>
+</svg>
