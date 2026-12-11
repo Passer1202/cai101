@@ -25,7 +25,7 @@
 | `MinesweeperAI`（同文件） | 全局知识库和选步。 `add_knowledge`、`infer_direct`、全局标记已提供。 | 做 T3 和 T4，组合之前的局部行为。 |
 | `test_lab.py`、`README.md` | 单项公开自测、运行入口。 | 每完成一节运行对应测试。 |
 
-先用[讲义中的对象调用关系](lecture.md) 理清数据流。环境从坐标选一格并返回数字。AI 的 `add_knowledge` 写事实，按 `remaining_sentence` 计算局部新句，调度 `infer_direct` 反复查询并传播。最后由两个选步方法把坐标还给环境。实际雷位置只由 `runner.py` 使用。
+先完成讲义的[两份阅读清单练习](lecture.md#reading-queue-check)，再按上面的文件地图走一次数据流。环境从坐标选一格并返回数字。AI 的 `add_knowledge` 写事实，按 `remaining_sentence` 计算局部新句，调度 `infer_direct` 反复查询并传播。最后由两个选步方法把坐标还给环境。实际雷位置只由 `runner.py` 使用。
 
 接下来用讲义 2×3 小例的坐标 `a=(1,0)`、`b=(1,1)`、`c=(1,2)` 和 `s=(0,1)`。一开始用 Python 直接导入，需要给每次独立试算重新建立对象，避免上一次的标记影响判断。
 

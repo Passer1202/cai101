@@ -12,6 +12,8 @@
 
 图 2　用官方绘图器对教师 BFS 的扩展记录着色，豆子仍在原位，因为这是规划完成、移动开始前的画面。着色范围包含搜索过的岔路，最后返回的路线只走其中一部分。普通图形运行可能另把目标画入访问显示，比较时用文本输出的扩展计数。
 
+<span id="framework-map"></span>
+
 ## 准备与框架关系
 
 进入 `labs/w03-search` 或解压[实验包](../../downloads/w03-search.zip)。先运行 `python run_search.py test`。第一次会准备 CS188 Fall 2024 官方分发包。没有网络时从[官方项目页](https://inst.eecs.berkeley.edu/~cs188/archive/fa24/projects/proj1/)保存 `search.zip` 到实验目录再试。若能看到 `W03-T1`、`W03-T2` 的 TODO，环境已经找到你的函数。下载失败、找不到 `util`、Tk 无法启动是另一类问题，应先核对命令和当前目录。公开自测与正式评分都从本课入口启动。
@@ -25,6 +27,8 @@
 | `upstream/` | 官方迷宫、绘图器、`SearchAgent`、`util` 和评分器。缓存由入口生成。 |
 
 游戏主程序启动 `SearchAgent`。它用地图构造 `PositionSearchProblem`，通过官方 `search` 模块调用你的函数。函数用问题对象查询邻居，返回动作列表。代理按列表逐步走，绘图器只显示状态。公开测试和评分器直接交给你的函数同一种接口，可以在没有窗口的环境排查搜索。不要把墙、豆子或界面对象插进你的搜索函数，地图细节由 `problem` 隐藏。
+
+开写前用上面的文件地图说出谁会调用 `search_tasks.py`，再用[三个查询接口表](lecture.md#search-problem-queries)说明 `getStartState()`、`isGoalState(state)` 和 `getSuccessors(state)` 分别接收什么、返回什么。最后实际跑一次讲义的[小图后继查询](lecture.md#first-successor)，能读出状态、动作、单步代价即可。练习计入原有 40 分钟接口预习。上游绘图、游戏循环和完整评分器留到遇到具体问题时再查。
 
 ## 任务一 · DFS 沿一条路深入
 

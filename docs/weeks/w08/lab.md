@@ -2,20 +2,23 @@
 
 ## 任务目标
 
-从两个短名字验证完整链路，再用固定的真实人名语料生成可复现的结果。实现位置是 `bigram.py` 的四个函数。完成后做一个自己选题的小分析，说明数据支持什么、尚不支持什么。模型仍为单字符条件分布。神经网络 Bigram 或按留出名字计算负对数似然是拓展。
+从两个短名字验证完整链路，再用固定的真实人名语料生成可复现的结果。实现位置是 `bigram.py` 的四个函数。完成后做一个自己选题的小分析，说明数据支持什么、尚不支持什么。模型仍为单字符条件分布。[训练参数版 Bigram](#neural-bigram)或按留出名字计算负对数似然均为选做。
 
-预计 9 小时。学习 120 分钟，准备、编程和调试 300 分钟，整理与回顾 75 分钟，讨论 45 分钟。新增的小分析在 75 分钟中用约 25 分钟，取代单独抄录多组样本或反复换种子看效果。小模型可借单测快速迭代，学习资料里的视频按需看。
+预计 9 小时。学习 120 分钟（讲义与基础练习 90 分钟、W7→W8 观察 20 分钟、按需回看 10 分钟），准备、编程和调试 300 分钟，整理与回顾 75 分钟，讨论 45 分钟。观察活动替换原有视频回看和概念回查中的 20 分钟。T5 在整理与回顾中用约 25 分钟，小模型可借单测快速迭代。
 
 ## 环境、项目结构与实际效果
 
-启用 Notebook 环境，在 `labs/w08-makemore` 或解压[实验包](../../downloads/w08-makemore.zip)后运行 `python -m jupyter lab makemore.ipynb`。Notebook 开头的写前示意无需下载。四项公开测试也使用小数据。完成主要实现后，语料单元读取固定版本的 32,033 行人名。下载不了时，按报错指引将同版本的 `names.txt` 放在 `data/`，不要换版本。改动 Python 后重启 Notebook 内核。
+启用 [Notebook 环境](../../setup.md)，在 `labs/w08-makemore` 或解压[实验包](../../downloads/w08-makemore.zip)后运行 `python -m jupyter lab makemore.ipynb`。Notebook 开头的写前示意和 W7→W8 观察均无需语料或 PyTorch。四项公开测试也使用小数据。完成主要实现后，语料单元读取固定版本的 32,033 行人名。下载不了时，按报错指引将同版本的 `names.txt` 放在 `data/`，不要换版本。改动 Python 后重启 Notebook 内核。
 
 | 文件 | 作用 |
 | --- | --- |
 | `bigram.py` | 实现词表、计数、平滑概率和采样。 |
 | `corpus.py` | 获取固定版本、校验语料与画热图。 |
 | `makemore.ipynb` | 写前预览、正式数据运行、保存 12 条生成记录及完成 T5 分析。 |
+| `prediction_demo.py` | 独立的 W7→W8 教学演示，只使用 `math`，无需修改。 |
 | `test_lab.py` | 四个最小自测，先跑当前任务对应项。 |
+
+完成[讲义中的 W7→W8 观察](lecture.md#count-vs-logits)后，在 Notebook 写下三句解释，分别说明求梯度、更新参数和上下文限制。单独运行 `python prediction_demo.py` 也能得到同一组数字；此时用 Notebook 记录观察即可。
 
 这是教师在隔离目录实际运行的摘要。语料来自 [Makemore 固定提交](https://github.com/karpathy/makemore/blob/8f79bd0126eaef5eb82d346c9f85ae20ea1c476a/names.txt)，校验和与脚手架一致。截取语料的前四行 `emma, olivia, ava, isabella` 仅用来展示输入格式。共 228,146 次字符转移。
 
@@ -129,4 +132,14 @@ python -m unittest -v test_lab.W08.test_t4_sampling
 python -m unittest -v
 ```
 
-四项通过后重启内核，从头运行 Notebook。按末尾的提交核对，交 `bigram.py`、带热图和 12 条采样记录的 Notebook、T5 分析与课程回顾。记录种子、平滑值、长度上限和每条生成记录的结束状态。讨论时先展示一次手算路径，再挑一个具体样本或可解释的检查结果，说明模型如何得到它。课程回顾可任选一周，用日志、用例或实验记录说明一次理解变化。
+四项通过后重启内核，从头运行 Notebook。按末尾的提交核对，交 `bigram.py`、带三句 W7→W8 观察、热图和 12 条采样记录的 Notebook、T5 分析与课程回顾。记录种子、平滑值、长度上限和每条生成记录的结束状态。讨论时先展示一次手算路径，再挑一个具体样本或可解释的检查结果，说明模型如何得到它。课程回顾可任选一周，用日志、用例或实验记录说明一次理解变化。
+
+## 选做 · 训练参数版 Bigram {#neural-bigram}
+
+**进入条件与时间。** T1–T5 已完成，能解释分布、损失、反传和更新，并能在自选的 Notebook 内核中导入 `torch`。可复用 W4–W5 的 CPU 环境，也可按 [PyTorch 安装说明](https://pytorch.org/get-started/locally/)安装 CPU 版。选做另计约 2–3 小时，其中包括阅读、实现和小规模验证；下载与安装耗时因设备和网络而异。另建自己的选做 Notebook，必做 Notebook 无需改动。观看 Karpathy 的 [01:02:57 神经模型起点](https://www.youtube.com/watch?v=PaCmpygFfXo&t=3777s)及 [01:18:46 softmax](https://www.youtube.com/watch?v=PaCmpygFfXo&t=4726s)，需要时查看[作者的 Part 1 Notebook](https://github.com/karpathy/nn-zero-to-hero/blob/master/lectures/makemore/makemore_part1_bigrams.ipynb)。
+
+1. 沿用必做的 `chars`、`ids` 和 `.`，输入为前一个字符，目标为其后相邻字符的整数索引。先用 `ab` 和 `aa` 核对一组相邻对。正式尝试时固定不超过 500 个训练名字，两种模型都用这同一子集，并保留完整词表的列顺序。
+2. 自己建立一张大小为 `V × V` 的可训练分数表，`V = len(chars)`。用一批前字符索引取出 `B × V` 的 logits，目标是形状为 `(B,)`、类型为 `torch.long` 的整数张量。将原始分数和目标交给 PyTorch 的交叉熵。要展示分布，再沿词表维做 softmax。先记录固定小批次的损失，再反传、更新，并重新计算同一批损失。每批最多 64 个训练对，CPU 上尝试最多 50 次更新。
+3. 提交选做 Notebook，记录训练子集、种子、学习率和步数。列出同一个当前字符的两行概率（计数版和参数版），标明列顺序并检查各行和约为 1。附上同一小批次在更新前后的损失，以及实际观察能支持什么。验收看相邻对、张量形状、分布和更新是否可复查。
+
+这里用 PyTorch 自动求导，迁移的是 W7 的反传原理。两种模型共享单字符上下文的限制；加一计数和平常的无正则交叉熵训练使用不同的估计方法。单批损失与单行概率的变化不足以判定生成效果谁更好。
