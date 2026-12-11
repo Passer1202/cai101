@@ -6,6 +6,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
+from yaml import safe_load
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 
@@ -15,6 +17,8 @@ class Document(HTMLParser):
         super().__init__()
         self.links = set()
         self.ids = set()
+        self.labels = {"title": "", "h1": ""}
+        self.active_label = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -23,18 +27,34 @@ class Document(HTMLParser):
         for name in ("href", "src"):
             if attrs.get(name):
                 self.links.add(attrs[name])
+        if tag in self.labels:
+            self.active_label = tag
+
+    def handle_endtag(self, tag):
+        if tag == self.active_label:
+            self.active_label = None
+
+    def handle_data(self, data):
+        if self.active_label:
+            self.labels[self.active_label] += data
 
 
-def inspect_site():
+def inspect_site(config):
     pages = {}
     for page in SITE.rglob("*.html"):
         data = Document()
         data.feed(page.read_text(encoding="utf-8"))
         pages[page.resolve()] = data
     assert len(pages) == 28, f"Expected 27 course pages and a 404 page, found {len(pages)}"
-    for number in range(1, 9):
-        for name in ("lecture", "reading", "lab"):
-            assert (SITE / f"weeks/w{number:02}/{name}/index.html").is_file()
+    sections = {"lecture": "讲义", "reading": "学习资料", "lab": "实验手册"}
+    for number, (topic, *_) in enumerate(config["extra"]["weeks"], 1):
+        for name, label in sections.items():
+            path = SITE / f"weeks/w{number:02}/{name}/index.html"
+            heading = f"W{number} {topic} · {label}"
+            assert pages[path.resolve()].labels == {
+                "h1": heading,
+                "title": f"{heading} - {config['site_name']}",
+            }, (path, pages[path.resolve()].labels)
     checked = 0
     for page, document in pages.items():
         # MkDocs renders 404.html with a site root base, unlike ordinary pages.
@@ -55,7 +75,7 @@ def inspect_site():
     print(f"{len(pages)} HTML files, {checked} local link/asset references checked")
 
 
-def inspect_student_files():
+def inspect_student_files(config):
     downloads = sorted((SITE / "downloads").glob("*.zip"))
     assert len(downloads) == 7, downloads
     count = 0
@@ -66,6 +86,19 @@ def inspect_student_files():
             expected = {f"{archive.stem}/{path.name}" for path in directory.iterdir()
                         if path.is_file() and path.suffix in {".py", ".md", ".ipynb"}}
             assert expected <= samples, (archive, expected - samples)
+            for name in expected:
+                path = directory / Path(name).name
+                packed = bundle.read(name)
+                if path.name == "README.md":
+                    # The ZIP links to the published manual because it ships without docs/.
+                    actual = packed.decode("utf-8")
+                    site_url = config["site_url"].rstrip("/")
+                    for number in range(1, 9):
+                        actual = actual.replace(f"{site_url}/weeks/w{number:02}/lab/",
+                                                f"../../docs/weeks/w{number:02}/lab.md")
+                    assert actual == path.read_text(encoding="utf-8"), (archive, name)
+                else:
+                    assert packed == path.read_bytes(), (archive, name)
             assert all(Path(name).suffix in {".py", ".ipynb", ".md", ".txt"} for name in samples)
             assert not any("/data/" in name or "/runs/" in name for name in samples)
             for name in samples:
@@ -85,5 +118,6 @@ def inspect_student_files():
 
 
 if __name__ == "__main__":
-    inspect_site()
-    inspect_student_files()
+    config = safe_load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"))
+    inspect_site(config)
+    inspect_student_files(config)

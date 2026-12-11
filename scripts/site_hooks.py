@@ -4,6 +4,7 @@ import io
 from pathlib import Path
 import zipfile
 
+from markdown.extensions.toc import slugify
 from mkdocs.structure.files import File
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +60,12 @@ def on_page_markdown(markdown, page, config, **kwargs):
         return markdown
     number = int(parts[1][1:])
     current = Path(parts[2]).stem
+    title = f"W{number} {weeks[number - 1][0]} · {SECTIONS[current]}"
+    page.meta["title"] = title
+    heading, _, body = markdown.partition("\n")
+    # Keep existing heading permalinks when the displayed title changes.
+    anchor = slugify(heading.removeprefix("# "), "-")
+    markdown = f"# {title} {{#{anchor}}}\n{body}"
     links = ["[课程首页](../../index.md)"]
     links.extend(
         f"**{label}**" if key == current else f"[{label}]({key}.md)"

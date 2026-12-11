@@ -18,6 +18,23 @@ class W07(unittest.TestCase):
         squared._backward()
         self.assertEqual(x.grad, 6)
 
+    def test_t1_mixed_operands(self):
+        cases = [
+            ("Value + int", lambda x: x + 2, 6, 2),
+            ("float + Value", lambda x: 0.5 + x, 4.5, 2),
+            ("Value * float", lambda x: x * 0.5, 2, 1),
+            ("int * Value", lambda x: -3 * x, -12, -6),
+        ]
+        for label, operation, expected_value, expected_grad in cases:
+            with self.subTest(operation=label):
+                x = Value(4)
+                output = operation(x)
+                self.assertIsInstance(output, Value)
+                self.assertEqual(output.data, expected_value)
+                output.grad = 2
+                output._backward()
+                self.assertEqual(x.grad, expected_grad)
+
     def test_t2_relu(self):
         for value, derivative in [(-2,0),(0,0),(2,1)]:
             x = Value(value)
@@ -38,6 +55,14 @@ class W07(unittest.TestCase):
         self.assertAlmostEqual(x.grad, expected, delta=1e-5)
         self.assertEqual(output.grad, 1)
         self.assertEqual(shared.grad, 2)
+
+    def test_t3_mixed_gradient(self):
+        x = Value(2)
+        output = 5 + x * -2.5 + 3 * (x + 1)
+        self.assertEqual(output.data, 9)
+        output.backward()
+        self.assertEqual(output.grad, 1)
+        self.assertAlmostEqual(x.grad, 0.5)
 
 
 if __name__ == "__main__":

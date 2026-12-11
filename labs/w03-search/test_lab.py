@@ -1,8 +1,14 @@
 import unittest
-from search_tasks import breadthFirstSearch, depthFirstSearch
+
+try:
+    from search import SearchProblem, breadthFirstSearch, depthFirstSearch
+except ModuleNotFoundError as error:
+    if error.name != "search":
+        raise
+    raise ImportError("W03: run 'python run_search.py test' from the lab directory.") from error
 
 
-class Maze:
+class Maze(SearchProblem):
     edges = {"S": [("A","E",1),("B","N",1)], "A":[("S","W",1),("C","E",1)],
              "B":[("G","E",1)], "C":[("G","N",1)], "G":[]}
 
@@ -20,10 +26,21 @@ class Maze:
         return self.edges[state]
 
     def follow(self, actions):
-        state = self.start
-        for action in actions:
-            state = next(target for target, step, _ in self.edges[state] if step == action)
+        state, _ = self.trace(actions)
         return state
+
+    def getCostOfActions(self, actions):
+        _, cost = self.trace(actions)
+        return cost
+
+    def trace(self, actions):
+        state = self.start
+        total_cost = 0
+        for action in actions:
+            state, cost = next((target, cost) for target, step, cost in self.edges[state]
+                               if step == action)
+            total_cost += cost
+        return state, total_cost
 
 
 class W03(unittest.TestCase):

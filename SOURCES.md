@@ -14,3 +14,5 @@
 | W7–8 | [Karpathy Zero to Hero](https://karpathy.ai/zero-to-hero.html) 前两讲，[Micrograd](https://github.com/karpathy/micrograd) 与 [Makemore](https://github.com/karpathy/makemore) 的项目说明。W8 使用 [固定提交的数据](https://github.com/karpathy/makemore/blob/8f79bd0126eaef5eb82d346c9f85ae20ea1c476a/names.txt)。 |
 | 数学辅助 | [3Blue1Brown Neural Networks](https://www.3blue1brown.com/?topic=neural-networks) 和 [Backpropagation calculus](https://www.3blue1brown.com/lessons/backpropagation-calculus/)。 |
 | 约定与发布 | [CS50 AI Academic Honesty](https://cs50.harvard.edu/ai/honesty/)、[GitHub Pages 简介](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)与[自定义发布工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。 |
+
+2026-12-11 复核 W7 导读的 [YouTube 原视频章节](https://www.youtube.com/watch?v=VMj-3S1tku0)，并用 [带时间码的逐段笔记](https://longvideonotes.com/karpathy-zero-to-hero-01-micrograd/) 核对数字混算及指数运算的交界。

@@ -37,6 +37,19 @@ class W01(unittest.TestCase):
                 self.assertIn(game.minimax(board), optimal)
         self.assertIsNone(game.minimax([["X", "O", "X"], ["X", "O", "O"], ["O", "X", "X"]]))
 
+    def test_t3_lookahead(self):
+        cases = [
+            # X has no immediate win; only (1, 0) forces a win.
+            ("X creates a fork", [["X", "O", None], [None, None, "X"], [None, None, "O"]],
+             {(1, 0)}),
+            # X has no immediate win to block; O must play an edge to draw.
+            ("O avoids a fork", [["X", None, None], [None, "O", None], [None, None, "X"]],
+             {(0, 1), (1, 0), (1, 2), (2, 1)}),
+        ]
+        for scenario, board, optimal in cases:
+            with self.subTest(scenario=scenario):
+                self.assertIn(game.minimax(board), optimal)
+
 
 if __name__ == "__main__":
     unittest.main()

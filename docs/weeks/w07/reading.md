@@ -1,5 +1,20 @@
 # W7 学习资料
 
-- **必看 · 65 分钟**。[Andrej Karpathy · The spelled-out intro to neural networks and backpropagation: building micrograd](https://karpathy.ai/zero-to-hero.html) 看第一讲前半的 derivative、Value、manual backpropagation、topological ordering 和 backward 部分。记 computational graph（计算图）、local derivative（局部导数）、topological order（拓扑顺序），画一个被使用两次的节点。MLP 与完整训练可跳过。
+## 必看视频
+
+Andrej Karpathy 的 [Zero to Hero 第一讲 · Building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0)。以下片段共约 60 分钟，留出约 5 分钟暂停手算。链接会跳到起点，到右侧时刻即可暂停。
+
+| 开始 | 看到 | 观看提示 |
+| --- | --- | --- |
+| [00:08:08](https://www.youtube.com/watch?v=VMj-3S1tku0&t=488s) | 00:14:12 | 改变输入一点点，观察差商如何近似导数。 |
+| [00:19:09](https://www.youtube.com/watch?v=VMj-3S1tku0&t=1149s) | 00:32:10 | 看 `Value` 怎样记录运算及其输入，画出一个计算图。 |
+| [00:32:10](https://www.youtube.com/watch?v=VMj-3S1tku0&t=1930s) | 00:51:10 | 跟着手算反传，区分局部导数和沿路径传回的梯度。 |
+| [01:09:02](https://www.youtube.com/watch?v=VMj-3S1tku0&t=4142s) | 01:27:05 | 观察局部反传回调、逆拓扑访问顺序，以及一个节点被两次使用时为什么要累加梯度。 |
+| [01:27:05](https://www.youtube.com/watch?v=VMj-3S1tku0&t=5225s) | 01:31:09 | 看数字怎样包装成 `Value`，以及数字在运算左边时 Python 怎样调用反向运算方法。到指数运算开始处暂停。 |
+
+本实验的非线性函数是 ReLU。视频中 tanh 的推导、指数与幂运算、MLP 和训练过程均可跳过。把视频里的计算图和反传顺序应用到 [W7 实验](lab.md) 的加法、乘法和 ReLU 上。
+
+## 进一步阅读
+
 - **必读 · 20 分钟**。[本课 W7 讲义](lecture.md) 与实验手册。先手算共享节点梯度，再决定如何判断重复反传。
 - **完成后选读 · 15 分钟**。[Micrograd 官方仓库](https://github.com/karpathy/micrograd) 阅读 README 中的示例，比较标量运算与小网络的联系。

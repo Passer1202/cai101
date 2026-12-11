@@ -11,18 +11,21 @@ class Value:
 
     @staticmethod
     def wrap(other):
+        """Keep an existing Value or wrap an int or float as a constant leaf."""
         return other if isinstance(other, Value) else Value(other)
 
     def __repr__(self):
         return f"Value(data={self.data:g}, grad={self.grad:g})"
 
     def __add__(self, other):
+        """Add another Value, int, or float and record its gradient contribution."""
         raise NotImplementedError("W07-T1: addition with a local backward callback")
 
     def __radd__(self, other):
         return self + other
 
     def __mul__(self, other):
+        """Multiply by another Value, int, or float and record its gradient contribution."""
         raise NotImplementedError("W07-T1: multiplication with a local backward callback")
 
     def __rmul__(self, other):
