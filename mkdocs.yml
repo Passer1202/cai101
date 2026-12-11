@@ -36,7 +36,7 @@ extra:
     - [自动扫雷, 集合知识与直接推理, 9, w02-minesweeper]
     - [吃豆人路径规划, DFS 与 BFS, 9, w03-search]
     - [交通标志识别, PyTorch CNN 训练, 10, w04-w05-traffic]
-    - [视觉模型对比实验, 复用 W4 代码与基线，开展对比实验, 9, w04-w05-traffic]
+    - [视觉模型对比实验, 复用 W4 基线，对比学习率与数据增强, 9, w04-w05-traffic]
     - [Nim 强化学习, Q-learning 与自我对弈, 9, w06-nim]
     - [Micrograd 自动求导, 标量计算图与反传, 10, w07-micrograd]
     - [Makemore 字符模型, Bigram 统计与生成, 9, w08-makemore]
