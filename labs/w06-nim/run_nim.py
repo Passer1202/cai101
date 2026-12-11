@@ -27,20 +27,27 @@ def framework():
 
 
 def score(game_type, agent, games, seed):
-    rng = random.Random(seed)
-    wins = [0, 0]
-    for game_index in range(games):
-        game = game_type()
-        agent_side = game_index % 2
-        while game.winner is None:
-            state = game.piles.copy()
-            if game.player == agent_side:
-                action = agent.choose_action(state, epsilon=False)
-            else:
-                action = rng.choice(sorted(game.available_actions(state)))
-            game.move(action)
-        wins[agent_side] += game.winner == agent_side
-    return wins
+    """Evaluate without exploration; agent tie-breaking and opponent draws are independent."""
+    original_state = random.getstate()
+    opponent_rng = random.Random(seed)
+    try:
+        # Student policies may use the module-level RNG to break greedy ties.
+        random.seed(f"nim-eval-agent:{seed}")
+        wins = [0, 0]
+        for game_index in range(games):
+            game = game_type()
+            agent_side = game_index % 2
+            while game.winner is None:
+                state = game.piles.copy()
+                if game.player == agent_side:
+                    action = agent.choose_action(state, epsilon=False)
+                else:
+                    action = opponent_rng.choice(sorted(game.available_actions(state)))
+                game.move(action)
+            wins[agent_side] += game.winner == agent_side
+        return wins
+    finally:
+        random.setstate(original_state)
 
 
 def main():
@@ -52,9 +59,9 @@ def main():
     if args.games <= 0 or args.games % 2 or args.train <= 0:
         parser.error("games must be positive and even, and train must be positive")
     module = framework()
-    random.seed(args.seed)
     before = score(module.Nim, NimAI(), args.games, args.seed)
     with open(os.devnull, "w") as sink, redirect_stdout(sink):
+        random.seed(args.seed)
         agent = module.train(args.train)
     after = score(module.Nim, agent, args.games, args.seed)
     print(f"seed={args.seed}; trained={args.train}; games={args.games}; "
